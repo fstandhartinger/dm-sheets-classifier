@@ -144,7 +144,7 @@
     var n = openRows().length, go = $('go');
     if (S.busy) { go.textContent = T.stop; go.classList.add('ghost'); return; }
     var cap = !key() && !S.sample ? Math.min(n, C.free) : n;
-    go.disabled = false;
+    go.classList.remove('ghost'); go.disabled = false;
     if (n && buyNext()) { go.textContent = n > 25000 ? T.go_buy_big : T.go_buy; return; }
     go.textContent = n ? say(S.rows.some(function (r) { return r.label; }) ? T.go_rest : T.go, { n: fmt(cap) }) : T.again;
   }
@@ -222,7 +222,7 @@
     S.busy = false; prog.hidden = true; $('live').textContent = '';
     if (fail) {
       var c = fail.code, known = { invalid_key: T.err_key, key_ended: T.err_ended, unavailable: T.err_busy, busy: T.err_busy, network: T.err_net };
-      if (c === 'free_limit' || c === 'allowance_used') { S.limited = true; var m = key() ? T.err_allow : T.err_free; message(S.rows.some(function (r) { return r.label; }) ? m : m.split('. ')[0] + '.', 'warn'); }
+      if (c === 'free_limit' || c === 'allowance_used') { S.limited = true; left = 0; var m = key() ? T.err_allow : T.err_free; message(S.rows.some(function (r) { return r.label; }) ? m : m.split('. ')[0] + '.', 'warn'); }
       else message(known[c] || (C.lang === 'en' && fail.text) || T.err_generic, 'bad');
     }
     if (finished) track('done');

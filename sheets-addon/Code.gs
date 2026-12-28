@@ -178,7 +178,7 @@ function dmApplyReview() {
 
 function dmSetKey() {
   var ui = SpreadsheetApp.getUi();
-  var r = ui.prompt('Licence key', 'Paste your key. A free test key: sheets.decisionmodels.io/classify-text-google-sheets\n\nEveryone who can edit this spreadsheet can use the key.', ui.ButtonSet.OK_CANCEL);
+  var r = ui.prompt('Licence key', 'Paste your key. A free test key: sheets.decisionmodels.io/classify-text-google-sheets\n\nEveryone who can edit this spreadsheet can use the key.\n\nPrivacy: the texts you classify are sent to sheets.decisionmodels.io, processed in the EU and not stored. Details: sheets.decisionmodels.io/privacy', ui.ButtonSet.OK_CANCEL);
   if (r.getSelectedButton() !== ui.Button.OK) return;
   PropertiesService.getDocumentProperties().setProperty('dm_key', r.getResponseText().trim());
   dmShowUsage();

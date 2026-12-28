@@ -1,0 +1,31 @@
+<div id="tool" data-xlsx="/static/xlsx.mini.min.js?v={{ v }}" data-sample-id="{{ sample_id|default('feedback') }}">
+<div class="side">
+<h2>{{ t.step1 }}</h2>
+<div class="up"><input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls,.ods"><label for="file" class="btn ghost small">{{ t.upload }}</label><button type="button" class="btn ghost small" id="pastebtn" style="flex:0 1 auto">{{ t.paste }}</button></div>
+<div id="paste" hidden><textarea id="pastetxt" rows="5" placeholder="{{ t.paste_ph }}" aria-label="{{ t.paste_ph }}"></textarea><button type="button" class="btn small" id="pasteok" style="margin:8px 0 16px">{{ t.paste_ok }}</button></div>
+<div id="source" hidden><b id="fname"></b><label for="col">{{ t.col }}</label><select id="col"></select><label><input type="checkbox" id="hdr" checked> {{ t.hdr }}</label></div>
+<div class="hint" style="margin-top:0;margin-bottom:6px">{{ t.samples }}</div>
+<div class="chips">{% for s in samples %}<button type="button" data-sample="{{ s.id }}" aria-pressed="false">{{ s.name }}</button>{% endfor %}</div>
+<label class="t" for="labels" style="margin-top:18px">{{ t.step2 }}</label>
+<textarea id="labels" spellcheck="false">{{ (samples|selectattr('id', 'equalto', sample_id|default('feedback'))|first).labels|join('\n') }}</textarea>
+<p class="hint">{{ t.hint }}</p>
+<button type="button" class="btn" id="go">{{ t.js.again }}</button>
+<p class="fine" id="keynote">{{ t.js.free_note }}</p>
+<p class="fine">{{ t.legal|safe }} <a href="{{ pre }}/key">{{ t.have_key }}</a></p>
+</div>
+<div class="main">
+<div class="bar1"><div class="tabs"><button type="button" id="t-all" aria-pressed="true"></button><button type="button" id="t-check" aria-pressed="false" disabled></button></div>
+<label for="thr">{{ t.thr }}</label><select id="thr"><option value="60">60 %</option><option value="70">70 %</option><option value="80" selected>80 %</option><option value="90">90 %</option><option value="95">95 %</option></select>
+<div class="r"><button type="button" class="btn ghost small" id="csv" disabled>{{ t.dl }} CSV</button><button type="button" class="btn ghost small" id="xlsx" disabled>{{ t.dl }} Excel</button></div></div>
+<div id="prog" hidden><i></i></div><div id="live" role="status"></div><div id="msg" class="msg" role="alert" hidden></div>
+<div id="results" tabindex="0" aria-label="{{ t.next_h }}"><table><thead><tr>{% for h in t.th %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead><tbody id="rows">
+{% for r in (samples|selectattr('id', 'equalto', sample_id|default('feedback'))|first).rows %}<tr><td class="num">{{ loop.index }}</td><td class="txt">{{ r }}</td><td class="lab">–</td><td class="conf"></td></tr>
+{% endfor %}</tbody></table><button type="button" class="btn ghost small" id="more" hidden>{{ t.more }}</button></div>
+<div id="after" hidden>
+<div><h3>{{ t.next_h }}</h3><p id="sum" style="margin-bottom:10px"></p><button type="button" class="btn small" id="sumcheck" hidden></button><ul id="dist"></ul></div>
+<div><h3>{{ t.own_h }}</h3><p id="upsell"></p><div id="buy"><div class="buyrow">
+<form method="post" action="/api/checkout/pack?lang={{ lang }}" target="_blank"><button class="btn small">{{ t.buy_pack }}</button></form>
+<form method="post" action="/api/checkout/solo?lang={{ lang }}" target="_blank"><button class="btn ghost small">{{ t.buy_solo }}</button></form></div>
+<p class="fine">{{ t.buy_note }}</p></div></div>
+</div></div></div>
+<script type="application/json" id="cfg">{{ js|safe }}</script>

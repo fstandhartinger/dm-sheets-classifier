@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% set de = lang == 'de' %}
+{% block main %}<section style="padding-top:60px"><div class="wrap"><div class="prose">
+{% if p.checkout %}<h1>{{ 'Die Zahlungsseite ist gerade nicht erreichbar' if de else 'The checkout is not reachable right now' }}</h1><p class="lead">{{ 'Es wurde nichts abgebucht. Bitte versuchen Sie es in ein paar Minuten noch einmal.' if de else 'Nothing was charged. Please try again in a few minutes.' }}</p><p><a class="btn" href="{{ pre }}/pricing">{{ 'Zu den Preisen' if de else 'Back to pricing' }}</a></p>
+{% else %}<h1>{{ 'Diese Seite gibt es nicht' if de else 'This page does not exist' }}</h1><p><a class="btn" href="{{ pre or '/' }}">{{ 'Zum Klassifizierer' if de else 'Open the classifier' }}</a></p>{% endif %}</div></div></section>{% endblock %}

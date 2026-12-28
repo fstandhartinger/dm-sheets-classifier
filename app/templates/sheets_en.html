@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block head %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"SoftwareApplication","name":"DM Classifier for Google Sheets","applicationCategory":"BusinessApplication","operatingSystem":"Google Sheets","url":canonical,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"200 rows free"}}|tojson }}</script>{% endblock %}
+{% block main %}<section style="padding-top:44px"><div class="wrap"><div class="prose">
+<h1>Classify text in Google Sheets with one formula</h1>
+<p class="lead">Give the formula a column and your categories. It fills in the best category for every row and, if you want, how sure it is.</p>
+<pre><code>=DM_CLASSIFY(A2:A100, "Bug, Billing, Praise", TRUE)</code></pre>
+<p><a class="btn" href="#setup">Set it up</a></p></div>
+<div class="tw"><table><thead><tr><th>A: Feedback</th><th>B: Category</th><th>C: Confidence</th></tr></thead><tbody>
+<tr><td>I was billed twice in November</td><td>Billing</td><td>0.99</td></tr><tr><td>The app closes when I open a report</td><td>Bug</td><td>0.98</td></tr><tr><td>Fine, but the price…</td><td>Billing</td><td>0.61, check it</td></tr></tbody></table></div>
+<p class="fine">Illustration of the output format.</p>
+<div class="prose">
+{% include "_install.html" %}
+<h2>The three formulas</h2>
+<h3><code>=DM_CLASSIFY(texts, categories, [with_confidence])</code></h3>
+<p>Puts each text into exactly one category. Write the categories as a comma-separated list or point to a range, for example <code>=DM_CLASSIFY(A2:A500, F2:F8, TRUE)</code>. With <code>TRUE</code> you get a second column with the confidence from 0 to 1.</p>
+<h3><code>=DM_YESPROB(texts, question)</code></h3>
+<p>Returns the probability that the answer is yes. Useful for filters: <code>=FILTER(A2:A500, DM_YESPROB(A2:A500, "Does the customer want to cancel?") &gt; 0.8)</code>.</p>
+<h3><code>=DM_SCORE(texts, question, [levels])</code></h3>
+<p>Rates each text from 0 to 4. You can name your own levels from low to high: <code>=DM_SCORE(A2:A100, "How urgent is this?", "Can wait, This week, Today")</code> returns 0 to 2.</p>
+<h2>Check the unsure rows in their own tab</h2>
+<ol><li>Select your text column and choose <b>DM Classifier → Classify selected column…</b>. Category and confidence are written next to it as plain values, so nothing recalculates later.</li>
+<li>Choose <b>Build review tab for unsure rows</b>. The tab "DM Review" lists every row below 80% confidence, the least certain first, with a drop-down for the final label.</li>
+<li>Correct what is wrong and choose <b>Write reviewed labels back</b>.</li></ol>
+<h2>Large sheets</h2>
+<p>Google stops a formula after 30 seconds. For more than a few hundred rows, use <b>Classify selected column…</b> instead. It works in batches and shows progress. If Google's six-minute limit ends the run, select the remaining rows and start again.</p>
+<p>Prefer not to add a script? Download the sheet as CSV and use the <a href="/free-csv-text-classifier">free CSV text classifier</a>. After that, see <a href="/pricing">pricing</a> for more rows.</p>
+<h2>Questions</h2>
+{% set faq = [["Is there a built-in Google Sheets formula to classify text?", "Google offers an =AI() function on some Workspace plans, which answers a prompt with generated text. DM_CLASSIFY returns one of your categories and a confidence value."],["What data leaves my spreadsheet?", "Only the cells you pass to a formula or select in the menu, plus your categories. They are processed in the EU and not stored on our servers. The cache with recent answers sits in your own Google account and expires after six hours."],["Who can use my licence key?", "The key is saved in the spreadsheet. Everyone who can edit the spreadsheet can use it."],["Why does Google show a warning when I authorise the script?", "Google shows it for every script that you add yourself. You can read the full code on this page before you allow it."]] %}
+{% include "_faq.html" %}
+</div></div></section>{% endblock %}

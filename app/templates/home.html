@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% set de = lang == 'de' %}
+{% block head %}<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Sheet Classifier by Decision Models", "url": canonical, "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Google Sheets", "description": p.desc, "image": base ~ "/static/og-" ~ lang ~ ".png", "publisher": {"@type": "Organization", "name": "Decision Models", "url": "https://decisionmodels.io"}, "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Pack, 25,000 rows", "price": "5", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Solo, 100,000 rows per month", "price": "9", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Team, 300,000 rows per month", "price": "19", "priceCurrency": "EUR"}]}|tojson }}</script>{% endblock %}
+{% block main %}
+<div class="hero"><div class="wrap">
+<h1>{{ 'Texte in Tabellen automatisch in Ihre Kategorien sortieren' if de else 'Sort spreadsheet text into your own categories' }}</h1>
+<p class="sub">{{ 'CSV oder Excel hochladen, Kategorien eintippen, fertig. Jede Zeile bekommt einen Konfidenzwert, und Sie prüfen nur die unsicheren.' if de else 'Upload a CSV or Excel file and type your categories. Every row gets a label and a confidence score, so you only check the unsure ones.' }}</p>
+{% include "_tool.html" %}
+</div></div>
+
+<section><div class="wrap two">
+<div><h2>{{ 'Der Konfidenzwert zeigt, wo Sie hinschauen müssen' if de else 'The confidence score tells you where to look' }}</h2>
+<p class="lead">{% if de %}In unserem Test landeten 51 von 600 Zeilen auf der Prüfliste. Darin steckten {{ ev.caught }} der {{ ev.wrong }} Fehler. Sie lesen also jede zwölfte Zeile und finden gut die Hälfte aller Fehler.{% else %}In our test, 51 of 600 rows went to the check list. They contained {{ ev.caught }} of the {{ ev.wrong }} mistakes. So you read one row in twelve and find just over half of all errors.{% endif %}</p>
+<p>{{ 'Das Modell wählt immer genau eine Ihrer Kategorien. Es schreibt keinen eigenen Text und erfindet keine neuen Namen, deshalb funktionieren Filter und Pivot-Tabellen danach sofort.' if de else 'The model always picks exactly one of your categories. It does not write text of its own and cannot invent a new name, so filters and pivot tables work right away.' }}</p></div>
+{% include "_proof.html" %}
+</div></section>
+
+<section><div class="wrap two">
+<div><h2>{{ 'Auch als Formel in Google Sheets' if de else 'Also a formula in Google Sheets' }}</h2>
+<p class="lead">{{ 'Eine Formel für die ganze Spalte. Gleiche Texte kommen aus dem Zwischenspeicher, und unsichere Zeilen landen in einem eigenen Tab zum Prüfen.' if de else 'One formula for the whole column. Repeated texts come from a cache, and unsure rows go to their own review tab.' }}</p>
+<p><a class="btn" href="{{ pre }}/classify-text-google-sheets">{{ 'In Google Sheets einrichten' if de else 'Set it up in Google Sheets' }}</a></p></div>
+<div>{% set s = ';' if de else ',' %}<pre><code>{% if de %}=DM_CLASSIFY(A2:A100; "Fehler, Wunsch, Lob"; WAHR)
+=DM_YESPROB(A2:A100; "Ist der Kunde verärgert?")
+=DM_SCORE(A2:A100; "Wie dringend ist das?"){% else %}=DM_CLASSIFY(A2:A100, "Bug, Request, Praise", TRUE)
+=DM_YESPROB(A2:A100, "Is the customer angry?")
+=DM_SCORE(A2:A100, "How urgent is this?"){% endif %}</code></pre>
+<p class="fine">{{ 'Kategorie mit Konfidenz, Ja-Wahrscheinlichkeit von 0 bis 1 und Bewertung von 0 bis 4.' if de else 'Label with confidence, probability of yes from 0 to 1, and a rating from 0 to 4.' }}</p></div>
+</div></section>
+
+<section id="pricing"><div class="wrap"><h2>{{ '9 € im Monat für 100.000 Zeilen' if de else '€9 a month for 100,000 rows' }}</h2>
+<p class="lead">{% if de %}Voll genutzt sind das 0,09 € je 1.000 Zeilen. Autosheet (früher GPT for Sheets) nennt in der eigenen <a href="https://autosheet.com/docs/resources/pricing/estimate-usage">Preis-Doku</a> 1,70 $ je 1.000 Zellen mit einem Standardmodell (Stand 28.12.2026).{% else %}That is €0.09 per 1,000 rows when fully used. Autosheet, formerly GPT for Sheets, lists $1.70 per 1,000 cells with a standard model in its <a href="https://autosheet.com/docs/resources/pricing/estimate-usage">pricing docs</a> (28 December 2026).{% endif %}</p>
+{% include "_plans.html" %}</div></section>
+
+<section><div class="wrap two"><div><h2>{{ 'Ihre Datei bleibt bei Ihnen' if de else 'Your file stays with you' }}</h2></div>
+<div><p>{{ 'Die Datei wird in Ihrem Browser geöffnet. Übertragen wird nur die Textspalte, die Sie auswählen, zusammen mit den Kategorien.' if de else 'The file is opened in your browser. Only the text column you choose is sent, together with your categories.' }}</p>
+<p>{{ 'Das Modell reax-1.5 läuft in der EU in einer Trusted Execution Environment (TEE): Auch der Arbeitsspeicher ist während der Verarbeitung verschlüsselt. Ihre Texte werden nicht gespeichert und nicht zum Training verwendet.' if de else 'The model, reax-1.5, runs in the EU inside a trusted execution environment (TEE), where memory stays encrypted during processing. Your texts are not stored and not used for training.' }}</p>
+<p><a href="{{ pre }}/dpa">{{ 'Auftragsverarbeitungsvertrag ansehen' if de else 'Read the data processing agreement' }}</a></p></div></div></section>
+
+<section><div class="wrap"><h2>{{ 'Häufige Fragen' if de else 'Questions' }}</h2>
+{% if de %}{% set faq = [
+["Brauche ich ein Konto?", "Nein. 200 Zeilen am Tag laufen ohne Anmeldung. Nach einem Kauf bekommen Sie einen Lizenzschlüssel für Browser und Google Sheets."],
+["Wie gut sind die Ergebnisse?", "Das hängt von Ihren Texten und davon ab, wie klar sich die Kategorien unterscheiden. In unserem Test mit 600 öffentlichen Zeilen waren 96,4 % der Zeilen ab 80 % Konfidenz richtig. Testen Sie es mit 200 eigenen Zeilen, bevor Sie zahlen."],
+["Was mache ich mit unsicheren Zeilen?", "Öffnen Sie „Zu prüfen“. Dort stehen sie sortiert, die unsicherste zuerst. Kategorie bestätigen oder ändern, danach enthält der Download Ihren Stand und eine Statusspalte."],
+["Welche Sprachen gehen?", "Getestet haben wir Englisch und Deutsch. Andere Sprachen nimmt das Modell an, dafür haben wir aber keine Messwerte."],
+["Welche Dateien gehen?", "CSV, TSV, TXT, XLSX, XLS und ODS bis 25 MB. Bei Excel wird das erste Tabellenblatt gelesen."],
+["Darf ich damit über Menschen entscheiden?", "Das Werkzeug sortiert Texte vor. Entscheidungen mit Folgen für Personen, etwa Bewerbungen oder Kredite, muss ein Mensch treffen."]
+] %}{% else %}{% set faq = [
+["Do I need an account?", "No. 200 rows a day work without signup. After a purchase you get a licence key for the browser and for Google Sheets."],
+["How good are the results?", "It depends on your texts and on how clearly your categories differ. In our test with 600 public rows, 96.4% of the rows with 80% confidence or more were right. Try 200 of your own rows before you pay."],
+["What do I do with unsure rows?", "Open \"To check\". The rows are sorted with the least certain first. Confirm or change the category, and the download contains your version plus a status column."],
+["Which languages work?", "We have tested English and German. The model accepts other languages, but we have no measurements for them."],
+["Which files can I use?", "CSV, TSV, TXT, XLSX, XLS and ODS up to 25 MB. For Excel files the first sheet is read."],
+["Can I use it to make decisions about people?", "The tool pre-sorts texts. Decisions that affect people, such as job applications or loans, must be made by a person."]
+] %}{% endif %}
+{% include "_faq.html" %}
+{% if not de %}<h3 style="margin:44px 0 0">Guides</h3><ul class="links"><li><a href="/classify-text-google-sheets">Classify text in Google Sheets with a formula</a></li><li><a href="/free-csv-text-classifier">Categorize a CSV column for free</a></li><li><a href="/bulk-categorize-survey-feedback-excel">Categorize survey answers in Excel</a></li><li><a href="/gpt-for-sheets-alternative">GPT for Sheets alternative</a></li></ul>
+{% else %}<h3 style="margin:44px 0 0">Anleitungen</h3><ul class="links"><li><a href="/de/classify-text-google-sheets">Texte in Google Sheets klassifizieren</a></li><li><a href="/de/csv-excel-klassifizieren">CSV- und Excel-Spalten kategorisieren</a></li></ul>{% endif %}
+</div></section>
+{% endblock %}
+{% block foot %}<script src="/static/app.js?v={{ v }}" defer></script>{% endblock %}

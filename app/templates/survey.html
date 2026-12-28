@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block main %}<div class="hero"><div class="wrap"><h1>Bulk categorize survey feedback in Excel</h1><p class="sub">Upload the Excel export of your survey, set your themes and get every open answer categorized. Then check the unsure ones and count the rest.</p>{% set sample_id = 'feedback' %}{% include "_tool.html" %}</div></div>
+<section><div class="wrap"><div class="prose">
+<h2>From open answers to numbers in Excel</h2>
+<ol><li>Export your survey as XLSX or CSV and upload it above. Choose the column with the open question.</li>
+<li>Copy one of the theme lists below and adapt it. One theme per line.</li>
+<li>Classify, open "To check" and confirm or correct the unsure answers.</li>
+<li>Download as Excel. Select the table, choose <b>Insert → PivotTable</b>, drag <b>Category</b> to Rows and again to Values. You now have the count per theme.</li></ol>
+<h2>Theme lists to copy</h2>
+<h3>Customer satisfaction (NPS follow-up question)</h3>
+<pre><code id="l1">Product quality: works well or badly, reliability
+Missing feature: asks for something new
+Price: cost or value for money
+Customer service: contact, waiting time, friendliness
+Ease of use: simple or confusing
+General praise: satisfied, no specific topic
+Other: fits none of the above</code></pre><p><button type="button" class="btn ghost small" data-copy="l1">Copy list</button></p>
+<h3>Employee survey</h3>
+<pre><code id="l2">Workload: stress, hours, deadlines
+Pay and benefits
+Leadership: managers, decisions, feedback
+Communication: information, meetings
+Tools and workplace: equipment, office, remote work
+Development: training, career
+Other: fits none of the above</code></pre><p><button type="button" class="btn ghost small" data-copy="l2">Copy list</button></p>
+<h3>Event feedback</h3>
+<pre><code id="l3">Speakers and content
+Organisation: schedule, registration, queues
+Venue: location, rooms, sound
+Food and drinks
+Networking: meeting people
+Price
+Other: fits none of the above</code></pre><p><button type="button" class="btn ghost small" data-copy="l3">Copy list</button></p>
+<h2>When one answer covers two topics</h2>
+<p>"Great product, but too expensive" belongs to two themes. This tool picks the stronger one, often with a lower confidence, so such answers tend to appear under "To check". If you need several codes per answer and a codebook, use <a href="https://decisionmodels.io/survey-coding">Survey Coding by Decision Models</a>.</p>
+<h2>Questions</h2>
+{% set faq = [["How many answers can I categorize for free?", "200 a day without signup. For a larger survey, the €5 pack covers 25,000 answers of up to 1,000 characters."],["Can I use personal answers from employees or customers?", "Upload only what you need and remove names where possible. The texts are processed in the EU and not stored. A data processing agreement is part of the terms."],["Does it work inside Excel?", "You upload and download Excel files in the browser. Nothing has to be installed. For a formula inside the spreadsheet, use the Google Sheets version."]] %}
+{% include "_faq.html" %}</div></div></section>{% endblock %}
+{% block foot %}<script src="/static/app.js?v={{ v }}" defer></script>{% endblock %}

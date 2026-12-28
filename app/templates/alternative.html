@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block main %}<section style="padding-top:44px"><div class="wrap"><div class="prose">
+<h1>A GPT for Sheets alternative for sorting rows into categories</h1>
+<p class="lead">GPT for Sheets, now called Autosheet, is a general AI assistant for spreadsheets. If your job is to put rows into fixed categories, Sheet Classifier costs less, shows how sure it is about each row and lists the ones to check.</p>
+<p><a class="btn" href="/#tool">Try it with 200 of your rows</a></p></div>
+<h2 style="margin:44px 0 14px">Side by side</h2>
+<div class="tw"><table><thead><tr><th></th><th>Sheet Classifier</th><th>Autosheet (GPT for Sheets)</th><th>Numerous</th></tr></thead><tbody>
+<tr><th>Made for</th><td>Sorting texts into your categories</td><td>General AI work in Sheets and Excel: writing, translating, extracting, classifying</td><td>General AI formulas in Sheets and Excel</td></tr>
+<tr><th>Entry price</th><td>€9 a month or €5 once, plus VAT</td><td>$25 a month with $25 of usage included</td><td>$10 a month, billed annually</td></tr>
+<tr><th>1,000 rows</th><td>€0.09 when Solo is fully used, €0.20 with the pack</td><td>$1.70 per 1,000 cells with a standard model, $10 with a premium model</td><td>Not stated on the pricing page</td></tr>
+<tr><th>Stays inside your categories</th><td>Yes</td><td>Yes, with GPT_CLASSIFY</td><td>Not stated on the pages we read</td></tr>
+<tr><th>Confidence for each row</th><td>Yes, 0 to 100%</td><td>None in the GPT_CLASSIFY reference</td><td>Not stated on the pages we read</td></tr>
+<tr><th>List of unsure rows</th><td>Yes, in the browser and as a tab in Google Sheets</td><td>None in the function docs</td><td>Not stated on the pages we read</td></tr>
+<tr><th>Data location</th><td>EU. Texts are not stored</td><td>US data centre (Iowa), according to its security FAQ</td><td>Not checked</td></tr>
+</tbody></table></div>
+<p class="fine">Read on 28 December 2026: <a href="https://autosheet.com/pricing">Autosheet pricing</a>, <a href="https://autosheet.com/docs/resources/pricing/estimate-usage">usage estimates</a>, <a href="https://autosheet.com/docs/gpt-for-sheets/gpt-functions/reference">function reference</a>, <a href="https://autosheet.com/docs/resources/security-and-privacy-faq">security FAQ</a>, <a href="https://numerous.ai/pricing">Numerous pricing</a>. We are not affiliated with either product.</p>
+<div class="prose">
+<h2>What that means for 10,000 rows</h2>
+<p>At the rates above, 10,000 cells with Autosheet's standard model come to about $17. With Sheet Classifier the one-time €5 pack covers them and leaves 15,000 rows for later.</p>
+<h2>Why a confidence score matters</h2>
+<p>With thousands of rows you can't read everything again. A score lets you read only the doubtful ones. In our test with 600 public rows, those with 80% confidence or more were right {{ ev.sure_ok }}% of the time. The {{ ev.low }} rows below 80% were right only {{ ev.low_ok }}% of the time, so they are the ones worth your minutes.</p>
+</div><div class="two" style="margin:26px 0">{% include "_proof.html" %}<div><h3>From GPT_CLASSIFY to DM_CLASSIFY</h3><p>The first two arguments are the same: the text and the list of categories.</p>
+<pre><code>=GPT_CLASSIFY(A2, "fruit, vegetable")
+=DM_CLASSIFY(A2:A500, "fruit, vegetable", TRUE)</code></pre><p>One DM_CLASSIFY formula fills the whole column. <a href="/classify-text-google-sheets">Set up the formula</a></p></div></div>
+<div class="prose">
+<h2>When Autosheet is the better choice</h2>
+<p>Choose Autosheet if you want AI to write or translate text, search the web or work on your spreadsheet as an agent. Sheet Classifier does none of that. It answers three kinds of question: which category, yes or no, and how much on a scale.</p>
+<h2>Questions</h2>
+{% set faq = [["What happened to GPT for Sheets?", "GPT for Work, the maker of GPT for Sheets, is now called Autosheet. According to its website it is the same product from the same company, Talarian."],["Do I need an OpenAI API key?", "No. Sheet Classifier uses its own decision model, reax-1.5, hosted in the EU. You don't need any other account."],["Can I test it before paying?", "Yes. The browser tool gives you 200 rows a day without signup, and a free test key covers 200 rows in Google Sheets."]] %}
+{% include "_faq.html" %}</div></div></section>{% endblock %}

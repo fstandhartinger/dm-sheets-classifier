@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ p.title }}</title>
+<meta name="description" content="{{ p.desc }}">
+{% if p.noindex %}
+<meta name="robots" content="noindex">
+{% else %}
+<link rel="canonical" href="{{ canonical }}">
+{% if alts|length > 1 %}
+{% for l, u in alts.items() %}
+<link rel="alternate" hreflang="{{ l }}" href="{{ u }}">
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ alts.en }}">
+{% endif %}
+{% endif %}
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sheet Classifier by Decision Models">
+<meta property="og:title" content="{{ p.title }}"><meta property="og:description" content="{{ p.desc }}">
+<meta property="og:url" content="{{ canonical }}"><meta property="og:image" content="{{ base }}/static/og-{{ lang }}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{ 'de_DE' if lang == 'de' else 'en_US' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fafaf7">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/static/fonts/inter-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css?v={{ v }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">{{ 'Zum Inhalt' if lang == 'de' else 'Skip to content' }}</a>
+<header><div class="wrap">
+<a class="logo" href="{{ pre or '/' }}"><img src="/static/favicon.svg" width="28" height="28" alt=""><span>Sheet Classifier <small>{{ 'von' if lang == 'de' else 'by' }} Decision Models</small></span></a>
+<nav aria-label="{{ 'Hauptmenü' if lang == 'de' else 'Main' }}">
+<a href="{{ pre }}/classify-text-google-sheets">{{ t.nav_sheets }}</a>
+<a href="{{ pre }}/pricing">{{ t.nav_price }}</a>
+<a class="d" href="{{ pre }}/key">{{ t.nav_key }}</a>
+<a class="d" href="{{ p.alt or ('/' if lang == 'de' else '/de') }}" hreflang="{{ 'en' if lang == 'de' else 'de' }}">{{ t.nav_lang }}</a>
+</nav></div></header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer><div class="wrap">
+<div class="cols">
+{% if lang == 'de' %}
+<a href="/de/classify-text-google-sheets">Google-Sheets-Formel</a><a href="/de/csv-excel-klassifizieren">CSV und Excel</a><a href="/de/pricing">Preise</a><a href="/de/key">Mein Schlüssel</a><a href="https://decisionmodels.io/de">Decision Models API</a>
+</div><div class="cols"><a href="/de/impressum">Impressum</a><a href="/de/privacy">Datenschutz</a><a href="/de/terms">Nutzungsbedingungen</a><a href="/de/dpa">AVV</a><a href="mailto:info@decisionmodels.io">info@decisionmodels.io</a><a href="{{ p.alt or '/' }}">English</a>
+{% else %}
+<a href="/classify-text-google-sheets">Google Sheets formula</a><a href="/free-csv-text-classifier">CSV text classifier</a><a href="/bulk-categorize-survey-feedback-excel">Survey feedback in Excel</a><a href="/gpt-for-sheets-alternative">GPT for Sheets alternative</a><a href="/pricing">Pricing</a><a href="/key">My key</a><a href="https://decisionmodels.io">Decision Models API</a>
+</div><div class="cols"><a href="/imprint">Imprint</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dpa">DPA</a><a href="mailto:info@decisionmodels.io">info@decisionmodels.io</a><a href="{{ p.alt or '/de' }}">Deutsch</a>
+{% endif %}
+</div>
+<div>© 2026 productivity-boost.com Betriebs UG (haftungsbeschränkt) &amp; Co. KG, Passau. {{ 'Google Sheets ist eine Marke von Google LLC, Excel eine Marke von Microsoft.' if lang == 'de' else 'Google Sheets is a trademark of Google LLC. Excel is a trademark of Microsoft.' }}</div>
+</div></footer>
+<script src="/static/site.js?v={{ v }}" defer></script>
+{% block foot %}{% endblock %}
+</body></html>

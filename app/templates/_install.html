@@ -1,0 +1,17 @@
+{% set de = lang == 'de' %}
+<h2 id="setup">{{ 'Einrichten in zwei Minuten' if de else 'Set it up in two minutes' }}</h2>
+<ol>{% if de %}
+<li>Tabelle öffnen und <b>Erweiterungen → Apps Script</b> wählen.</li>
+<li>Den vorhandenen Code löschen, das Skript unten einfügen und speichern.</li>
+<li>Die Tabelle neu laden. Es erscheint das Menü <b>DM Classifier</b>.</li>
+<li>Dort <b>Set licence key…</b> wählen und einen Schlüssel eintragen. Google fragt beim ersten Mal nach der Berechtigung für dieses Skript.</li>
+{% else %}
+<li>Open your spreadsheet and choose <b>Extensions → Apps Script</b>.</li>
+<li>Delete the code you see there, paste the script below and save.</li>
+<li>Reload the spreadsheet. A new menu called <b>DM Classifier</b> appears.</li>
+<li>Choose <b>Set licence key…</b> there and enter a key. The first time, Google asks you to authorise the script.</li>
+{% endif %}</ol>
+<p><button type="button" class="btn" data-copy="code">{{ 'Skript kopieren' if de else 'Copy the script' }}</button> <button type="button" class="btn ghost" id="trial">{{ 'Kostenlosen Testschlüssel holen' if de else 'Get a free test key' }}</button></p>
+<div id="trialout" hidden><p style="margin-bottom:6px">{{ 'Ihr Testschlüssel für 200 Zeilen, 30 Tage gültig:' if de else 'Your test key for 200 rows, valid for 30 days:' }}</p><div class="keybox" id="trialkey"></div></div>
+<p class="fine">{% if de %}Mit dem Testschlüssel akzeptieren Sie als Unternehmen die <a href="/de/terms">Nutzungsbedingungen</a> und den <a href="/de/dpa">AVV</a>.{% else %}By creating a test key you accept the <a href="/terms">Terms</a> and the <a href="/dpa">DPA</a> as a business customer.{% endif %}</p>
+<pre class="code" tabindex="0"><code id="code">{{ addon }}</code></pre>

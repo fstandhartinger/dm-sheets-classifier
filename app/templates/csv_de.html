@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}<div class="hero"><div class="wrap"><h1>CSV- und Excel-Spalten kostenlos kategorisieren</h1><p class="sub">Datei ablegen, Kategorien eintippen, mit zwei neuen Spalten herunterladen: Kategorie und Konfidenz. 200 Zeilen am Tag, ohne Anmeldung.</p>{% set sample_id = 'tickets' %}{% include "_tool.html" %}</div></div>
+<section><div class="wrap"><div class="prose">
+<h2>So kategorisieren Sie eine Spalte</h2>
+<ol><li><b>Hochladen.</b> Komma, Semikolon, Tab und senkrechter Strich werden erkannt, auch Excel-CSV mit Umlauten. Die Spalte mit den längsten Texten ist vorausgewählt.</li>
+<li><b>Kategorien nennen.</b> Eine pro Zeile. Bei unklaren Namen hilft ein Hinweis: <code>Lieferung: Versand, Sendungsverfolgung, Verspätung</code>.</li>
+<li><b>Unsichere Zeilen prüfen.</b> „Zu prüfen“ zeigt alles unter 80 % Konfidenz. Bestätigen oder andere Kategorie wählen.</li>
+<li><b>Herunterladen.</b> Sie erhalten Ihre Spalten plus Kategorie, Konfidenz und Status, als CSV mit demselben Trennzeichen oder als Excel-Datei.</li></ol>
+<h2>Was mit den Daten passiert</h2>
+<p>Die Datei wird in Ihrem Browser geöffnet. Nur die gewählte Textspalte und die Kategorien gehen an den Server. Das Modell läuft in der EU in einer Trusted Execution Environment, die Texte werden nicht gespeichert. Für personenbezogene Daten gilt der <a href="/de/dpa">Auftragsverarbeitungsvertrag</a>, den Sie mit dem Start akzeptieren.</p>
+<h2>Tipps für gute Kategorien</h2>
+<ul><li>Klar trennen: „Problem“ und „Beschwerde“ überschneiden sich, „Login“ und „Lieferung“ nicht.</li><li>Fünf bis fünfzehn Kategorien lassen sich meist leichter prüfen als vierzig.</li><li>Passen viele Zeilen nirgends hin, ergänzen Sie <code>Sonstiges: passt zu keiner anderen Kategorie</code>.</li><li>Erst 50 Zeilen testen, die unsicheren lesen und Beschreibungen schärfen. Dann die ganze Datei.</li></ul>
+<h2>Fragen</h2>
+{% set faq = [["Ist das wirklich kostenlos?", "Ja, für 200 Zeilen am Tag und ohne Konto. Größere Dateien: 5 € einmalig für 25.000 Zeilen oder 9 € im Monat für 100.000 Zeilen, zzgl. USt."],["Was passiert bei mehr als 200 Zeilen?", "Die ersten 200 werden kostenlos klassifiziert und lassen sich herunterladen. Den Rest schalten Sie frei, ohne neu zu beginnen."],["Geht das auch für offene Umfrageantworten?", "Ja. Tragen Sie Ihre Themen als Kategorien ein. Jede Antwort bekommt genau eine Kategorie."],["Geht das auch direkt in Google Sheets?", "Ja, mit der Formel =DM_CLASSIFY(). Die Anleitung steht unter „Google Sheets“ im Menü."]] %}
+{% include "_faq.html" %}</div></div></section>{% endblock %}
+{% block foot %}<script src="/static/app.js?v={{ v }}" defer></script>{% endblock %}

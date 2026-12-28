@@ -1,0 +1,3 @@
+{% for f in faq %}<details><summary>{{ f[0] }}</summary><p>{{ f[1] }}</p></details>
+{% endfor %}
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_ld(faq)}|tojson }}</script>

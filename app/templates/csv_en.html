@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block head %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Free CSV Text Classifier","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":canonical,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}|tojson }}</script>{% endblock %}
+{% block main %}<div class="hero"><div class="wrap"><h1>Free CSV text classifier</h1><p class="sub">Drop a CSV or Excel file, list your categories and download it with two new columns: category and confidence. 200 rows a day, no signup.</p>{% set sample_id = 'tickets' %}{% include "_tool.html" %}</div></div>
+<section><div class="wrap"><div class="prose">
+<h2>How to categorize a CSV column</h2>
+<ol><li><b>Upload.</b> Comma, semicolon, tab and pipe files are recognised, including CSV files saved by Excel with umlauts. The longest text column is preselected; you can change it.</li>
+<li><b>Name your categories.</b> One per line. If a name is ambiguous, add a hint: <code>Delivery: shipping, tracking, late parcels</code>.</li>
+<li><b>Check the unsure rows.</b> "To check" shows everything below 80% confidence. Confirm or pick another category.</li>
+<li><b>Download.</b> You get your original columns plus Category, Confidence and Status, as CSV with the same separator or as Excel.</li></ol>
+<h2>Tips for better categories</h2>
+<ul><li>Keep them distinct. "Problem" and "Complaint" overlap; "Login" and "Delivery" don't.</li><li>Five to fifteen categories are usually easier to review than forty.</li><li>Add a category such as <code>Other: fits none of the above</code> if many rows won't match.</li><li>Run 50 rows first, read the unsure ones and sharpen the descriptions. Then run the full file.</li></ul>
+<h2>Common uses</h2>
+<div class="tw"><table><thead><tr><th>File</th><th>Example categories</th></tr></thead><tbody><tr><th>Help desk export</th><td>Login, Delivery, Refund, Product question, Complaint</td></tr><tr><th>App or shop reviews</th><td>Bug, Missing feature, Price, Praise</td></tr><tr><th>Bank or expense lines</th><td>Travel, Software, Office, Marketing, Other</td></tr><tr><th>Contact form leads</th><td>Ready to buy, Researching, Support, Not a lead</td></tr></tbody></table></div>
+<p>Working on survey answers? See <a href="/bulk-categorize-survey-feedback-excel">categorizing survey feedback in Excel</a>. In Google Sheets, use the <a href="/classify-text-google-sheets">classification formula</a>.</p>
+<h2>Questions</h2>
+{% set faq = [["Is it really free?", "Yes, for 200 rows a day, without an account. Larger files: €5 once for 25,000 rows or €9 a month for 100,000 rows, plus VAT."],["Is my CSV uploaded?", "The file is opened in your browser. Only the text column you choose and your categories are sent to the server. They are processed in the EU and not stored."],["What happens if my file has more than 200 rows?", "The first 200 are classified for free and you can download them. You can then unlock the rest without starting again."],["Can one row get several categories?", "This tool picks one category per row. For several independent topics, run the file once per topic with two categories, for example \"Mentions price\" and \"Does not mention price\"."]] %}
+{% include "_faq.html" %}</div></div></section>{% endblock %}
+{% block foot %}<script src="/static/app.js?v={{ v }}" defer></script>{% endblock %}

@@ -71,6 +71,7 @@ def test_purchase(c, monkeypatch):
     async def st(method, path, data=None):
         calls.append((path, data))
         if path == "checkout/sessions": return {"url": "https://checkout.stripe.com/x"}
+        if path.startswith("checkout/sessions?"): return {"data": [{"id": "cs_live_paid0000000", "metadata": {"app": "dm-sheets"}}] if "a%40b.de" in path.lower() else []}
         if path.startswith("checkout/sessions/cs_live_unpaid"): return {"metadata": {"app": "dm-sheets", "plan": "solo"}, "status": "open", "payment_status": "unpaid"}
         if path.startswith("checkout/sessions/cs_live_foreign"): return {"metadata": {}, "status": "complete", "payment_status": "paid"}
         if path.startswith("checkout/sessions/"): return {"id": "cs", "created": time.time(), "metadata": {"app": "dm-sheets", "plan": "solo", "terms": "SH-1.0"}, "status": "complete", "payment_status": "paid", "subscription": "sub_1", "customer": "cus_1", "customer_details": {"email": "A@b.de"}}

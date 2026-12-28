@@ -1,5 +1,6 @@
 """Stripe Checkout without webhooks: the paid session or subscription is read back from Stripe before a key is issued or renewed."""
 import base64, hashlib, hmac, os, time
+from urllib.parse import urlencode
 import httpx
 
 TERMS_VERSION = "SH-1.0"
@@ -42,7 +43,7 @@ async def checkout(plan, lang, base):
            if lang == "de" else "Business customers only. By paying you accept the [Terms]({b}/terms) and the [DPA]({b}/dpa).").format(b=base)
     d = {"mode": p["mode"], "line_items[0][price]": p["price"], "line_items[0][quantity]": "1", "locale": lang,
          "success_url": base + pre + "/welcome?session_id={CHECKOUT_SESSION_ID}", "cancel_url": base + pre + "/pricing?checkout=cancelled",
-         "billing_address_collection": "required", "tax_id_collection[enabled]": "true", "automatic_tax[enabled]": "true",
+         "billing_address_collection": "required", "tax_id_collection[enabled]": "true", "automatic_tax[enabled]": "true", "adaptive_pricing[enabled]": "false",
          "custom_text[submit][message]": msg, "metadata[app]": "dm-sheets", "metadata[plan]": plan, "metadata[terms]": TERMS_VERSION,
          "custom_fields[0][key]": "company", "custom_fields[0][type]": "text", "custom_fields[0][label][type]": "custom",
          "custom_fields[0][label][custom]": "Unternehmen" if lang == "de" else "Company"}
@@ -68,6 +69,22 @@ async def redeem(store, session_id):
         store.save_licence(key, plan, PLANS[plan]["rows"], ref, s.get("customer"), email,
                            s["created"] + YEAR if plan == "pack" else None, meta.get("terms"))
     return key, plan, email, first
+
+
+async def find_purchases(store, email):
+    """Purchases of an address, read from Stripe, so a buyer who closed the tab too early still gets the key."""
+    out = []
+    for e in {email, email.lower()}:
+        d = await stripe("GET", "checkout/sessions?" + urlencode({"customer_details[email]": e, "status": "complete", "limit": 20}))
+        for s in d.get("data", []):
+            try:
+                if (s.get("metadata") or {}).get("app") == "dm-sheets":
+                    key, _, to, _ = await redeem(store, s["id"])
+                    if (key, to) not in out:
+                        out.append((key, to))
+            except PayError:
+                pass
+    return out
 
 
 async def current(store, lic):

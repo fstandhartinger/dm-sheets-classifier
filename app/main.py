@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from . import dm, mail, pay
@@ -57,6 +58,7 @@ async def life(app):
 
 app = FastAPI(lifespan=life, docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
+app.add_middleware(GZipMiddleware, minimum_size=800)
 CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; "
        "base-uri 'self'; object-src 'none'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com")
 
@@ -320,12 +322,16 @@ async def key_mail(request: Request):
         return err("limit", "Too many requests today. Write to info@decisionmodels.io.", 429)
 
     async def work():
-        for lic in await asyncio.to_thread(request.app.state.store.by_email, email):
-            if lic["stripe_ref"]:
-                try:
-                    await asyncio.to_thread(mail.send, lic["email"], *mail.key_mail(pay.licence_key(lic["stripe_ref"]), BASE, lang))
-                except Exception as e:
-                    print("mail.failed", type(e).__name__, flush=True)
+        store = request.app.state.store
+        try:
+            found = await pay.find_purchases(store, email)
+        except pay.PayError:
+            found = [(pay.licence_key(x["stripe_ref"]), x["email"]) for x in await asyncio.to_thread(store.by_email, email) if x["stripe_ref"]]
+        for key, to in found[:5]:
+            try:
+                await asyncio.to_thread(mail.send, to, *mail.key_mail(key, BASE, lang))
+            except Exception as e:
+                print("mail.failed", type(e).__name__, flush=True)
     task = asyncio.create_task(work())
     TASKS.add(task); task.add_done_callback(TASKS.discard)
     return {"ok": True}

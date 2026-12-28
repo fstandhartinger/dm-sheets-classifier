@@ -8,6 +8,8 @@
  * =DM_SCORE(A2:A100, "How urgent is this?")              score from 0 (very low) to 4 (very high)
  *
  * Only the cells you pass to a function or select in the menu are sent, over HTTPS, to sheets.decisionmodels.io.
+ * The next line limits the script to this one spreadsheet; it cannot open your other files.
+ * @OnlyCurrentDoc
  */
 var DM_URL = 'https://sheets.decisionmodels.io/api/classify';
 var DM_BATCH = 100;
@@ -89,6 +91,7 @@ function dmClassifySelection() {
   var target = sheet.getRange(sel.getRow(), sel.getColumn() + 1, n, 2);
   if (!target.isBlank() && ui.alert('The two columns to the right already contain data. Overwrite them?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
   PropertiesService.getDocumentProperties().setProperty('dm_labels', list);
+  target.clearNote();
   var texts = sheet.getRange(sel.getRow(), sel.getColumn(), n, 1).getValues(), start = Date.now(), done = 0;
   while (done < n && Date.now() - start < 300000) { // Apps Script stops at 6 minutes
     var part = texts.slice(done, done + DM_BATCH), res;
@@ -110,9 +113,11 @@ function dmBuildReview() {
   if (sheet.getName() === 'DM Review' || !sel || sel.getNumColumns() !== 1) { ui.alert('Select the text column you classified. Label and confidence must be in the two columns to its right.'); return; }
   var n = Math.min(sel.getLastRow(), sheet.getLastRow()) - sel.getRow() + 1;
   if (n < 1) { ui.alert('The selected cells are empty.'); return; }
+  if (!dmFixValues_(ui, sheet, sel.getColumn() + 1, sel.getRow() + n - 1)) return;
   var rows = sheet.getRange(sel.getRow(), sel.getColumn(), n, 3).getValues(), out = [];
-  rows.forEach(function (r, i) { if (typeof r[2] === 'number' && r[2] < 0.8) out.push([sel.getRow() + i, r[0], r[1], r[2], r[1]]); });
-  if (!out.length) { ui.alert('No row is below 80% confidence.'); return; }
+  var notes = sheet.getRange(sel.getRow(), sel.getColumn() + 1, n, 1).getNotes();
+  rows.forEach(function (r, i) { if (typeof r[2] === 'number' && r[2] < 0.8 && notes[i][0] !== 'Reviewed: ' + r[1]) out.push([sel.getRow() + i, r[0], r[1], r[2], r[1]]); });
+  if (!out.length) { ui.alert('No unreviewed row is below 80% confidence.'); return; }
   out.sort(function (a, b) { return a[3] - b[3]; });
   var rev = ss.getSheetByName('DM Review');
   if (rev) { if (ui.alert('Replace the existing tab "DM Review"?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return; ss.deleteSheet(rev); }
@@ -128,6 +133,17 @@ function dmBuildReview() {
   ui.alert(out.length + ' of ' + n + ' rows need a look. Correct the column "Final label", then choose "Write reviewed labels back".');
 }
 
+/** Corrections cannot be written into the output of a formula. Turns that output into plain values, after asking. */
+function dmFixValues_(ui, sheet, col, last) {
+  var f = sheet.getRange(1, col, last, 1).getFormulas(), at = -1;
+  f.forEach(function (r, i) { if (/DM_CLASSIFY/i.test(r[0])) { if (at < 0) at = i + 1; } });
+  if (at < 0) return true;
+  if (ui.alert('The labels come from a formula. Turn them into fixed values, so that your corrections can be saved?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return false;
+  var out = sheet.getRange(at, col, last - at + 1, 2);
+  out.setValues(out.getValues());
+  return true;
+}
+
 function dmApplyReview() {
   var ui = SpreadsheetApp.getUi(), ss = SpreadsheetApp.getActive(), rev = ss.getSheetByName('DM Review');
   var ref = JSON.parse(PropertiesService.getDocumentProperties().getProperty('dm_review') || 'null');
@@ -137,7 +153,7 @@ function dmApplyReview() {
   rev.getRange(2, 1, rev.getLastRow() - 1, 5).getValues().forEach(function (r) {
     if (!r[4]) return;
     if (String(sheet.getRange(r[0], ref.col).getValue()) !== String(r[1])) { moved++; return; } // never write into a row that changed
-    sheet.getRange(r[0], ref.col + 1).setValue(r[4]);
+    sheet.getRange(r[0], ref.col + 1).setValue(r[4]).setNote('Reviewed: ' + r[4]);
     written++;
   });
   ui.alert(written + ' labels written.' + (moved ? ' ' + moved + ' rows were skipped because their text moved or changed.' : ''));
@@ -166,8 +182,8 @@ function dmKey_() {
 }
 
 function dmList_(v) {
-  var a = Array.isArray(v) ? [].concat.apply([], v) : String(v == null ? '' : v).split(','), seen = {};
-  return a.map(function (s) { return String(s).trim(); }).filter(function (s) { return s && !seen[s] && (seen[s] = 1); });
+  var a = Array.isArray(v) ? [].concat.apply([], v) : String(v == null ? '' : v).split(','), seen = new Set();
+  return a.map(function (s) { return String(s).trim(); }).filter(function (s) { return s && !seen.has(s) && seen.add(s); });
 }
 
 function dmColumn_(v) {

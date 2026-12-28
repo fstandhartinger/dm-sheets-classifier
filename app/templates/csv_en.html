@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block head %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Free CSV Text Classifier","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":canonical,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}|tojson }}</script>{% endblock %}
-{% block main %}<div class="hero"><div class="wrap"><h1>Free CSV text classifier</h1><p class="sub">Drop a CSV or Excel file, list your categories and download it with two new columns: category and confidence. 200 rows a day, no signup.</p>{% set sample_id = 'tickets' %}{% include "_tool.html" %}</div></div>
+{% block main %}<div class="hero"><div class="wrap"><h1>Free CSV text classifier</h1><p class="sub">Drop a CSV or Excel file, list your categories and download it with three new columns: category, confidence and status. 200 rows a day, no signup.</p>{% set sample_id = 'tickets' %}{% include "_tool.html" %}</div></div>
 <section><div class="wrap"><div class="prose">
 <h2>How to categorize a CSV column</h2>
 <ol><li><b>Upload.</b> Comma, semicolon, tab and pipe files are recognised, including CSV files saved by Excel with umlauts. The longest text column is preselected; you can change it.</li>
 <li><b>Name your categories.</b> One per line. If a name is ambiguous, add a hint: <code>Delivery: shipping, tracking, late parcels</code>.</li>
 <li><b>Check the unsure rows.</b> "To check" shows everything below 80% confidence. Confirm or pick another category.</li>
-<li><b>Download.</b> You get your original columns plus Category, Confidence and Status, as CSV with the same separator or as Excel.</li></ol>
+<li><b>Download.</b> You get your original columns plus Category, Confidence and Status, as CSV with the same separator or as Excel. Row order and empty rows stay as they were. In CSV, texts that start like a formula, such as <code>=1+1</code>, get a leading apostrophe so that no spreadsheet runs them.</li></ol>
 <h2>Tips for better categories</h2>
 <ul><li>Keep them distinct. "Problem" and "Complaint" overlap; "Login" and "Delivery" don't.</li><li>Five to fifteen categories are usually easier to review than forty.</li><li>Add a category such as <code>Other: fits none of the above</code> if many rows won't match.</li><li>Run 50 rows first, read the unsure ones and sharpen the descriptions. Then run the full file.</li></ul>
 <h2>Common uses</h2>

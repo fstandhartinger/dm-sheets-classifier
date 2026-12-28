@@ -5,7 +5,7 @@
   var C = JSON.parse(document.getElementById('cfg').textContent), T = C.t, LS = window.localStorage;
   var $ = function (id) { return document.getElementById(id); };
   var fmt = function (n) { return Number(n).toLocaleString(C.lang === 'de' ? 'de-DE' : 'en-US'); };
-  var say = function (s, v) { return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }); };
+  var say = function (s, v) { return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }).replace(/\b1 (row|text)s\b/, '1 $1').replace(/\b1 (Zeile|Text)e?n\b/, '1 $1'); };
   var S = { name: '', table: [], header: true, col: 0, sep: ',', rows: [], labels: [], view: 'all', page: 1, busy: false, stop: false, sample: null, limited: false, left: null };
   var PAGE = 100;
 
@@ -49,38 +49,50 @@
   function openFile(file) {
     if (!file) return;
     message('');
+    var book = null;
     if (file.size > 25e6) return message(T.err_size, 'bad');
     file.arrayBuffer().then(function (buf) {
       if (/\.(xlsx|xlsm|xls|ods)$/i.test(file.name)) return sheetLib().then(function (X) {
-        var wb = X.read(buf), ws = wb.Sheets[wb.SheetNames[0]];
-        S.sep = ',';
-        return X.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' });
+        var wb = X.read(buf, { cellNF: true, cellStyles: true }), ws = wb.Sheets[wb.SheetNames[0]], ref = X.utils.decode_range(ws['!ref'] || 'A1');
+        S.sep = ','; ref.s = { r: 0, c: 0 }; // count from A1, so that row 5 of the file stays row 5
+        book = wb;
+        return X.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '', blankrows: true, range: ref });
       });
       if (!/\.(csv|tsv|txt)$/i.test(file.name)) throw new Error(T.err_type);
       return parseCSV(decode(buf));
-    }).then(function (t) { load(t, file.name, true); }).catch(function (e) { message(e && e.message === T.err_type || e && e.message === T.err_lib ? e.message : T.err_read, 'bad'); });
+    }).then(function (t) { load(t, file.name, true, null, book); }).catch(function (e) { message(e && e.message === T.err_type || e && e.message === T.err_lib ? e.message : T.err_read, 'bad'); });
   }
 
-  function load(table, name, header, sample) {
-    table = table.filter(function (r) { return r.some(function (c) { return String(c).trim() !== ''; }); });
-    if (table.length < (header ? 2 : 1)) return message(T.err_empty, 'bad');
-    S.table = table; S.name = name; S.header = header; S.sample = sample || null; S.view = 'all';
-    var width = Math.max.apply(null, table.slice(0, 200).map(function (r) { return r.length; })), best = 0, score = -1;
-    for (var c = 0; c < width; c++) {
-      var sum = 0, body = table.slice(header ? 1 : 0, 60);
+  function blank(r) { return !r.some(function (c) { return String(c == null ? '' : c).trim() !== ''; }); }
+  function load(table, name, header, sample, book) {
+    var end = table.length, top = 0, width = 0, best = 0, score = -1;
+    while (end && blank(table[end - 1])) end--;
+    table = table.slice(0, end); // empty rows inside the table stay where they are
+    if (!end) return message(T.err_empty, 'bad');
+    while (blank(table[top])) top++;
+    if (end - top < 2) header = false; // a single row is a text, not a header
+    S.table = table; S.top = top; S.name = name; S.header = header; S.sample = sample || null; S.book = book || null;
+    table.forEach(function (r) { if (r.length > width) width = r.length; });
+    S.width = width;
+    var body = table.slice(top + (header ? 1 : 0), top + 60);
+    for (var c = 0; c < Math.min(width, 500); c++) {
+      var sum = 0;
       body.forEach(function (r) { var v = String(r[c] == null ? '' : r[c]); if (/[a-zäöüß]{2,}/i.test(v)) sum += Math.min(v.length, 400); });
       if (sum > score) { score = sum; best = c; }
     }
     S.col = best;
-    var sel = $('col'); sel.textContent = '';
-    for (var k = 0; k < width; k++) { var o = el('option', '', (header && table[0][k]) || say(T.column, { n: k + 1 })); o.value = k; sel.appendChild(o); }
-    sel.value = best;
-    $('hdr').checked = header;
+    $('hdr').checked = header; $('hdr').disabled = end - top < 2;
     $('source').hidden = !!sample; $('fname').textContent = name;
-    reset();
+    columns(); reset();
   }
+  function columns() {
+    var sel = $('col'), head = S.table[S.top]; sel.textContent = '';
+    for (var k = 0; k < S.width; k++) { var o = el('option', '', (S.header && head[k]) || say(T.column, { n: k + 1 })); o.value = k; sel.appendChild(o); }
+    sel.value = S.col;
+  }
+  function first() { return S.top + (S.header ? 1 : 0); }
   function reset() {
-    S.rows = S.table.slice(S.header ? 1 : 0).map(function (r, i) { return { i: i, src: r, text: String(r[S.col] == null ? '' : r[S.col]) }; });
+    S.rows = S.table.slice(first()).map(function (r, i) { return { i: i, src: r, text: String(r[S.col] == null ? '' : r[S.col]) }; });
     S.limited = false; S.page = 1; S.view = 'all';
     $('after').hidden = true;
     draw();
@@ -88,10 +100,10 @@
 
   // ---- categories ----------------------------------------------------
   function readLabels() {
-    var seen = {};
+    var seen = new Set();
     return $('labels').value.split('\n').map(function (l) {
       var m = l.match(/^\s*([^:]+?)\s*(?::\s*(.*?)\s*)?$/); return m && { name: m[1], description: m[2] || '' };
-    }).filter(function (l) { return l && l.name && !seen[l.name] && (seen[l.name] = 1); });
+    }).filter(function (l) { return l && l.name && !seen.has(l.name) && seen.add(l.name); });
   }
 
   // ---- drawing -------------------------------------------------------
@@ -134,14 +146,14 @@
     go.classList.toggle('ghost', S.limited && !key() && !S.sample); // the free rows are used up: the pack is the way on
     var cap = !key() && !S.sample ? Math.min(n, C.free) : n;
     go.disabled = false;
-    go.textContent = n ? say(S.rows.length - n > 0 && n < S.rows.length ? T.go_rest : T.go, { n: fmt(cap) }) : T.again;
+    go.textContent = n ? say(S.rows.some(function (r) { return r.label; }) ? T.go_rest : T.go, { n: fmt(cap) }) : T.again;
   }
   function summary() {
     var done = S.rows.filter(function (r) { return r.label; });
     if (!done.length) { $('after').hidden = true; return; }
     var check = done.filter(unsure).length, failed = S.rows.filter(function (r) { return r.err && r.err !== 'empty'; }).length;
     $('after').hidden = false;
-    $('sum').textContent = check ? say(T.sum, { a: fmt(done.length - check), n: fmt(done.length), c: fmt(check) }) : say(T.sum_none, { n: fmt(done.length) });
+    $('sum').textContent = check ? say(T.sum, { n: fmt(done.length), c: fmt(check) }) : say(T.sum_none, { n: fmt(done.length) });
     $('sumcheck').hidden = !check; $('sumcheck').textContent = say(T.check_now, { c: fmt(check) });
     var dist = $('dist'); dist.textContent = '';
     var counts = S.labels.map(function (l) { return [l.name, done.filter(function (r) { return r.label === l.name; }).length]; }).sort(function (a, b) { return b[1] - a[1]; }), top = counts[0][1] || 1;
@@ -151,7 +163,7 @@
     });
     var rest = openRows().length;
     $('upsell').textContent = S.limited && rest ? say(rest > 25000 ? T.up_rest_big : T.up_rest, { n: fmt(rest) }) : failed ? say(T.up_failed, { n: fmt(failed) }) : T.up;
-    $('buy').hidden = !!key();
+    $('ownh').textContent = S.sample ? T.own_h : T.more_h; $('buy').hidden = !!key();
   }
 
   // ---- classifying ---------------------------------------------------
@@ -216,32 +228,34 @@
   function refreshNote(left) { if (left !== null && !S.sample) $('keynote').textContent = say(T.free_left, { n: fmt(left) }); }
 
   // ---- export --------------------------------------------------------
-  function table() {
-    var head = S.header ? S.table[0].slice() : S.table[0].map(function (_, i) { return say(T.column, { n: i + 1 }); });
-    var w = Math.max.apply(null, S.table.map(function (r) { return r.length; }).slice(0, 1000).concat(head.length));
-    while (head.length < w) head.push('');
-    var out = [head.concat(T.x_head)];
-    S.rows.forEach(function (r) {
-      var src = r.src.slice(); while (src.length < w) src.push('');
-      out.push(src.concat(r.label ? [safe(r.label), r.conf, r.ok ? T.x_ok : unsure(r) ? T.x_unsure : T.x_auto] : ['', '', r.text.trim() ? T.x_open : '']));
-    });
+  // Three new columns next to the untouched original rows; row n of the file stays row n.
+  function added() {
+    var out = S.table.slice(0, first()).map(function (_, i) { return S.header && i === S.top ? T.x_head : ['', '', '']; });
+    S.rows.forEach(function (r) { out.push(r.label ? [r.label, r.conf, r.ok ? T.x_ok : unsure(r) ? T.x_unsure : T.x_auto] : ['', '', r.text.trim() ? T.x_open : '']); });
     return out;
   }
-  function safe(s) { return /^[=+\-@\t]/.test(s) ? "'" + s : s; }
+  function table() {
+    var add = added();
+    return S.table.map(function (r, i) { var src = r.slice(); while (src.length < S.width) src.push(''); return src.concat(add[i]); });
+  }
+  // CSV has no cell types: a text that a spreadsheet would run as a formula gets a leading apostrophe. Plain numbers stay as they are.
+  function safe(s) { return /^[=+\-@\t\r\uFF1D\uFF0B\uFF0D\uFF20]/.test(s) && !/^[+-]?[\d\s.,]*\d%?$/.test(s) ? "'" + s : s; }
   function save(blob, ext) {
     var a = el('a'); a.href = URL.createObjectURL(blob); a.download = (S.name || 'rows').replace(/\.[^.]+$/, '') + '-' + T.x_file + '.' + ext;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); track('export');
   }
   function csv() {
     var sep = S.sep === '\t' ? '\t' : S.sep, bad = new RegExp('["\\n\\r' + (sep === '|' ? '\\|' : sep) + ']');
-    var s = table().map(function (r) { return r.map(function (c) { c = typeof c === 'number' && sep === ';' ? String(c).replace('.', ',') : String(c == null ? '' : c); return bad.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(sep); }).join('\r\n');
+    var s = table().map(function (r) { return r.map(function (c) { c = typeof c === 'number' && sep === ';' ? String(c).replace('.', ',') : safe(String(c == null ? '' : c)); return bad.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(sep); }).join('\r\n');
     save(new Blob(['\uFEFF' + s], { type: 'text/csv;charset=utf-8' }), 'csv');
   }
   function xlsx() {
     sheetLib().then(function (X) {
-      var wb = X.utils.book_new(); X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(table()), 'Classified');
+      var wb = S.book;
+      if (wb) X.utils.sheet_add_aoa(wb.Sheets[wb.SheetNames[0]], added(), { origin: { r: 0, c: S.width } }); // numbers and dates of the file stay numbers and dates
+      else { wb = X.utils.book_new(); X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(table()), 'Classified'); }
       save(new Blob([X.write(wb, { type: 'array', bookType: 'xlsx' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'xlsx');
-    }).catch(function () { message(T.err_lib, 'bad'); });
+    }).catch(function (e) { message(/32767/.test(e && e.message) ? T.err_long : T.err_lib, 'bad'); });
   }
 
   // ---- wiring --------------------------------------------------------
@@ -262,7 +276,7 @@
     load(v.indexOf('\t') > -1 ? parseCSV(v) : v.split(/\r?\n/).map(function (l) { return [l]; }), T.pasted, false); S.sep = ',';
   });
   $('col').onchange = guard(function () { S.col = Number($('col').value); reset(); });
-  $('hdr').onchange = guard(function () { S.header = $('hdr').checked; reset(); });
+  $('hdr').onchange = guard(function () { S.header = $('hdr').checked; columns(); reset(); });
   $('thr').onchange = function () { draw(); summary(); };
   $('t-all').onclick = function () { S.view = 'all'; S.page = 1; draw(); };
   $('t-check').onclick = $('sumcheck').onclick = function () { S.view = 'check'; S.page = 1; draw(); $('results').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };

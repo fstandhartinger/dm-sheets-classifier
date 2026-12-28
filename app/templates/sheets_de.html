@@ -4,9 +4,8 @@
 <p class="lead">Die Formel bekommt eine Spalte und Ihre Kategorien. Sie trägt für jede Zeile die passende Kategorie ein und auf Wunsch, wie sicher sie ist.</p>
 <pre><code>=DM_CLASSIFY(A2:A100; "Fehler, Rechnung, Lob"; WAHR)</code></pre>
 <p><a class="btn" href="#setup">Einrichten</a></p></div>
-<div class="tw"><table><thead><tr><th>A: Feedback</th><th>B: Kategorie</th><th>C: Konfidenz</th></tr></thead><tbody>
-<tr><td>Im November wurde doppelt abgebucht</td><td>Rechnung</td><td>0,99</td></tr><tr><td>Die App schließt sich beim Öffnen</td><td>Fehler</td><td>0,98</td></tr><tr><td>Ganz gut, aber der Preis…</td><td>Rechnung</td><td>0,61, bitte prüfen</td></tr></tbody></table></div>
-<p class="fine">Beispiel für das Ausgabeformat.</p>
+<img class="shot" src="/static/sheets-formula.webp" width="1480" height="556" alt="Google Sheets mit der Formel DM_CLASSIFY: zehn Feedback-Texte, jeweils mit Kategorie und Konfidenz">
+<p class="fine">Echtes Ergebnis in Google Sheets, hier mit englischen Texten. Zeile 4 passt zu zwei Kategorien, deshalb nur 52 % Konfidenz: Diese Zeile sollten Sie prüfen.</p>
 <div class="prose">
 {% include "_install.html" %}
 <h2>Die drei Formeln</h2>

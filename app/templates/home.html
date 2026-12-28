@@ -4,7 +4,7 @@
 {% block main %}
 <div class="hero"><div class="wrap">
 <h1>{{ 'Texte in Tabellen automatisch in Ihre Kategorien sortieren' if de else 'Sort spreadsheet text into your own categories' }}</h1>
-<p class="sub">{{ 'CSV oder Excel hochladen, Kategorien eintippen, fertig. Jede Zeile bekommt einen Konfidenzwert, und Sie prüfen nur die unsicheren.' if de else 'Upload a CSV or Excel file and type your categories. Every row gets a label and a confidence score, so you only check the unsure ones.' }}</p>
+<p class="sub">{{ 'CSV oder Excel hochladen, Kategorien eintippen, fertig. Jede Zeile bekommt eine Kategorie und einen Konfidenzwert. Unsichere Zeilen liegen gesammelt zum Prüfen bereit.' if de else 'Upload a CSV or Excel file and type your categories. Every row gets a category and a confidence score, and the unsure ones are lined up for your review.' }}</p>
 {% include "_tool.html" %}
 </div></div>
 

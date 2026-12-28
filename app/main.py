@@ -65,6 +65,8 @@ CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inlin
 
 @app.middleware("http")
 async def headers(request, call_next):
+    if "transfer-encoding" in request.headers and "content-length" not in request.headers:
+        return err("length_required", "Send the request with a Content-Length header.", 411)
     if int(request.headers.get("content-length") or 0) > 3_000_000:
         return JSONResponse({"error": "too_large", "message": "Request too large."}, 413)
     r = await call_next(request)

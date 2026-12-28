@@ -23,7 +23,7 @@
 {% endfor %}</tbody></table><button type="button" class="btn ghost small" id="more" hidden>{{ t.more }}</button></div>
 <div id="after" hidden>
 <div><h3>{{ t.next_h }}</h3><p id="sum" style="margin-bottom:10px"></p><button type="button" class="btn small" id="sumcheck" hidden></button><ul id="dist"></ul></div>
-<div><h3>{{ t.own_h }}</h3><p id="upsell"></p><div id="buy"><div class="buyrow">
+<div><h3 id="ownh">{{ t.own_h }}</h3><p id="upsell"></p><div id="buy"><div class="buyrow">
 <form method="post" action="/api/checkout/pack?lang={{ lang }}" target="_blank"><button class="btn small">{{ t.buy_pack }}</button></form>
 <form method="post" action="/api/checkout/solo?lang={{ lang }}" target="_blank"><button class="btn ghost small">{{ t.buy_solo }}</button></form></div>
 <p class="fine">{{ t.buy_note }}</p></div></div>

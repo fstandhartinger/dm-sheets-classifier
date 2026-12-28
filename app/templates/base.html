@@ -32,10 +32,10 @@
 <header><div class="wrap">
 <a class="logo" href="{{ pre or '/' }}"><img src="/static/favicon.svg" width="28" height="28" alt=""><span>Sheet Classifier <small>{{ 'von' if lang == 'de' else 'by' }} Decision Models</small></span></a>
 <nav aria-label="{{ 'Hauptmenü' if lang == 'de' else 'Main' }}">
-<a href="{{ pre }}/classify-text-google-sheets">{{ t.nav_sheets }}</a>
+<a class="d" href="{{ pre }}/classify-text-google-sheets">{{ t.nav_sheets }}</a>
 <a href="{{ pre }}/pricing">{{ t.nav_price }}</a>
-<a class="d" href="{{ pre }}/key">{{ t.nav_key }}</a>
-<a class="d" href="{{ p.alt or ('/' if lang == 'de' else '/de') }}" hreflang="{{ 'en' if lang == 'de' else 'de' }}">{{ t.nav_lang }}</a>
+<a href="{{ pre }}/key"><span class="l">{{ t.nav_key }}</span><span class="s">{{ 'Schlüssel' if lang == 'de' else 'My key' }}</span></a>
+<a href="{{ p.alt or ('/' if lang == 'de' else '/de') }}" hreflang="{{ 'en' if lang == 'de' else 'de' }}" aria-label="{{ t.nav_lang }}"><span class="l">{{ t.nav_lang }}</span><span class="s">{{ 'EN' if lang == 'de' else 'DE' }}</span></a>
 </nav></div></header>
 <main id="main">
 {% block main %}{% endblock %}

@@ -5,9 +5,8 @@
 <p class="lead">Give the formula a column and your categories. It fills in the best category for every row and, if you want, how sure it is.</p>
 <pre><code>=DM_CLASSIFY(A2:A100, "Bug, Billing, Praise", TRUE)</code></pre>
 <p><a class="btn" href="#setup">Set it up</a></p></div>
-<div class="tw"><table><thead><tr><th>A: Feedback</th><th>B: Category</th><th>C: Confidence</th></tr></thead><tbody>
-<tr><td>I was billed twice in November</td><td>Billing</td><td>0.99</td></tr><tr><td>The app closes when I open a report</td><td>Bug</td><td>0.98</td></tr><tr><td>Fine, but the price…</td><td>Billing</td><td>0.61, check it</td></tr></tbody></table></div>
-<p class="fine">Illustration of the output format.</p>
+<img class="shot" src="/static/sheets-formula.webp" width="1480" height="556" alt="Google Sheets with the DM_CLASSIFY formula: ten feedback texts, each with a category and a confidence value">
+<p class="fine">Real output in Google Sheets. Row 4 fits two categories, so its confidence is only 52%: that is the row to check.</p>
 <div class="prose">
 {% include "_install.html" %}
 <h2>The three formulas</h2>

@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% set de = lang == 'de' %}
 {% block main %}<section style="padding-top:44px"><div class="wrap"><h1>{{ 'Preise' if de else 'Pricing' }}</h1>
-<p class="lead">{{ 'Kostenlos testen, dann nach Zeilen zahlen. Browser und Google Sheets sind in jedem Tarif enthalten.' if de else 'Test for free, then pay by rows. Every paid plan covers the browser tool and Google Sheets.' }}</p>
+<p class="lead">{{ 'Kostenlos testen, dann nach Zeilen zahlen. Jeder Bezahltarif umfasst den Browser und Google Sheets.' if de else 'Test for free, then pay by rows. Every paid plan covers the browser tool and Google Sheets.' }}</p>
 {% include "_plans.html" %}
 <div class="prose"><h2>{{ 'So läuft der Kauf' if de else 'How buying works' }}</h2>
 <ol>{% if de %}<li>Tarif wählen und bei Stripe zahlen, mit Karte oder den dort angezeigten Zahlungsarten.</li><li>Der Lizenzschlüssel erscheint direkt nach der Zahlung und kommt zusätzlich per E-Mail.</li><li>Im Browser ist er sofort aktiv. In Google Sheets tragen Sie ihn einmal über das Menü ein.</li>{% else %}<li>Choose a plan and pay with Stripe, by card or any method shown there.</li><li>Your licence key appears right after payment and is also sent by email.</li><li>It is active in your browser at once. In Google Sheets you enter it once in the menu.</li>{% endif %}</ol></div>

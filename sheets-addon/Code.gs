@@ -149,6 +149,8 @@ function dmFixValues_(ui, sheet, col, first, last) {
     i = j - 1;
   }
   if (!blocks.length) return true;
+  var bad = blocks.filter(function (b) { return /^(#(NAME|REF|ERROR|VALUE|N\/A|DIV)|Loading\.\.\.)/.test(String(v[b[0]][0])); })[0];
+  if (bad) { ui.alert('The formula in row ' + (bad[0] + 1) + ' has no result yet or shows an error. Wait for it or correct it, then build the review tab again.'); return false; }
   if (ui.alert('The labels come from a formula. Turn them into fixed values, so that your corrections can be saved?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return false;
   blocks.forEach(function (b) {
     sheet.getRange(b[0] + 1, col, b[1] - b[0], 2).setValues(v.slice(b[0], b[1]).map(function (r, k) {

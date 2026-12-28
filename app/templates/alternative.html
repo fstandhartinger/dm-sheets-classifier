@@ -4,6 +4,7 @@
 <p class="lead">GPT for Sheets, now called Autosheet, is a general AI assistant for spreadsheets. If your job is to put rows into fixed categories, Sheet Classifier costs less, shows how sure it is about each row and lists the ones to check.</p>
 <p><a class="btn" href="/#tool">Try it with 200 of your rows</a></p></div>
 <h2 style="margin:44px 0 14px">Side by side</h2>
+<p class="fine swipe">Swipe the table sideways to compare →</p>
 <div class="tw"><table><thead><tr><th></th><th>Sheet Classifier</th><th>Autosheet (GPT for Sheets)</th><th>Numerous</th></tr></thead><tbody>
 <tr><th>Made for</th><td>Sorting texts into your categories</td><td>General AI work in Sheets and Excel: writing, translating, extracting, classifying</td><td>General AI formulas in Sheets and Excel</td></tr>
 <tr><th>Entry price</th><td>€9 a month or €5 once, plus VAT</td><td>$25 a month with $25 of usage included</td><td>$10 a month, billed annually</td></tr>
@@ -18,7 +19,7 @@
 <h2>What that means for 10,000 rows</h2>
 <p>At the rates above, 10,000 cells with Autosheet's standard model come to about $17. With Sheet Classifier the one-time €5 pack covers them and leaves 15,000 rows for later.</p>
 <h2>Why a confidence score matters</h2>
-<p>With thousands of rows you can't read everything again. A score lets you read only the doubtful ones. In our test with 600 public rows, those with 80% confidence or more were right {{ ev.sure_ok }}% of the time. The {{ ev.low }} rows below 80% were right only {{ ev.low_ok }}% of the time, so they are the ones worth your minutes.</p>
+<p>With thousands of rows you can't read everything again. With a score you review the flagged rows first and spot-check the rest. In our test with 600 public rows, those with 80% confidence or more were right {{ ev.sure_ok }}% of the time. The {{ ev.low }} rows below 80% were right only {{ ev.low_ok }}% of the time, so they are the ones worth your minutes.</p>
 </div><div class="two" style="margin:26px 0">{% include "_proof.html" %}<div><h3>From GPT_CLASSIFY to DM_CLASSIFY</h3><p>The first two arguments are the same: the text and the list of categories.</p>
 <pre><code>=GPT_CLASSIFY(A2, "fruit, vegetable")
 =DM_CLASSIFY(A2:A500, "fruit, vegetable", TRUE)</code></pre><p>One DM_CLASSIFY formula fills the whole column. <a href="/classify-text-google-sheets">Set up the formula</a></p></div></div>

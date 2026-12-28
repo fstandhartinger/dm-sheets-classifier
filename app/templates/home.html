@@ -9,7 +9,7 @@
 </div></div>
 
 <section><div class="wrap two">
-<div><h2>{{ 'Der Konfidenzwert zeigt, wo Sie hinschauen müssen' if de else 'The confidence score tells you where to look' }}</h2>
+<div><h2>{{ 'Unsichere Zeilen zuerst prüfen' if de else 'Check the unsure rows first' }}</h2>
 <p class="lead">{% if de %}In unserem Test landeten 51 von 600 Zeilen auf der Prüfliste. Darin steckten {{ ev.caught }} der {{ ev.wrong }} Fehler. Sie lesen also jede zwölfte Zeile und finden gut die Hälfte aller Fehler.{% else %}In our test, 51 of 600 rows went to the check list. They contained {{ ev.caught }} of the {{ ev.wrong }} mistakes. So you read one row in twelve and find just over half of all errors.{% endif %}</p>
 <p>{{ 'Das Modell wählt immer genau eine Ihrer Kategorien. Es schreibt keinen eigenen Text und erfindet keine neuen Namen, deshalb funktionieren Filter und Pivot-Tabellen danach sofort.' if de else 'The model always picks exactly one of your categories. It does not write text of its own and cannot invent a new name, so filters and pivot tables work right away.' }}</p></div>
 {% include "_proof.html" %}

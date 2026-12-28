@@ -135,12 +135,18 @@ function dmBuildReview() {
 
 /** Corrections cannot be written into the output of a formula. Turns that output into plain values, after asking. */
 function dmFixValues_(ui, sheet, col, last) {
-  var f = sheet.getRange(1, col, last, 1).getFormulas(), at = -1;
-  f.forEach(function (r, i) { if (/DM_CLASSIFY/i.test(r[0])) { if (at < 0) at = i + 1; } });
-  if (at < 0) return true;
+  var end = sheet.getLastRow(), all = sheet.getRange(1, col, end, 2), f = all.getFormulas(), v = all.getValues(), at = -1, stop = 0;
+  for (; stop < end; stop++) { // the formula may fill more rows than were selected: take all of them
+    var own = /DM_CLASSIFY/i.test(f[stop][0]);
+    if (own && at < 0) at = stop;
+    if (at >= 0 && f[stop][0] && !own) break;
+  }
+  if (at < 0 || at >= last) return true;
   if (ui.alert('The labels come from a formula. Turn them into fixed values, so that your corrections can be saved?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return false;
-  var out = sheet.getRange(at, col, last - at + 1, 2);
-  out.setValues(out.getValues());
+  sheet.getRange(at + 1, col, stop - at, 2).setValues(v.slice(at, stop).map(function (r, i) {
+    var other = f[at + i][1]; // keep a formula of your own in the second column
+    return [r[0], other && !/DM_CLASSIFY/i.test(other) ? other : r[1]];
+  }));
   return true;
 }
 

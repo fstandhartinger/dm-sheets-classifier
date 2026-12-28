@@ -143,36 +143,40 @@
   function button() {
     var n = openRows().length, go = $('go');
     if (S.busy) { go.textContent = T.stop; go.classList.add('ghost'); return; }
-    go.classList.toggle('ghost', S.limited && !key() && !S.sample); // the free rows are used up: the pack is the way on
     var cap = !key() && !S.sample ? Math.min(n, C.free) : n;
     go.disabled = false;
+    if (n && buyNext()) { go.textContent = n > 25000 ? T.go_buy_big : T.go_buy; return; }
     go.textContent = n ? say(S.rows.some(function (r) { return r.label; }) ? T.go_rest : T.go, { n: fmt(cap) }) : T.again;
   }
+  function buyNext() { return S.limited && !key() && !S.sample; } // the free rows are used up: the main button leads on
   function summary() {
     var done = S.rows.filter(function (r) { return r.label; });
-    if (!done.length) { $('after').hidden = true; return; }
+    $('sum').parentNode.hidden = !done.length;
+    if (!done.length && !S.limited) { $('after').hidden = true; return; }
     var check = done.filter(unsure).length, failed = S.rows.filter(function (r) { return r.err && r.err !== 'empty'; }).length;
     $('after').hidden = false;
     $('sum').textContent = check ? say(T.sum, { n: fmt(done.length), c: fmt(check) }) : say(T.sum_none, { n: fmt(done.length) });
     $('sumcheck').hidden = !check; $('sumcheck').textContent = say(T.check_now, { c: fmt(check) });
     var dist = $('dist'); dist.textContent = '';
-    var counts = S.labels.map(function (l) { return [l.name, done.filter(function (r) { return r.label === l.name; }).length]; }).sort(function (a, b) { return b[1] - a[1]; }), top = counts[0][1] || 1;
+    var counts = S.labels.map(function (l) { return [l.name, done.filter(function (r) { return r.label === l.name; }).length]; }).sort(function (a, b) { return b[1] - a[1]; }), top = counts.length && counts[0][1] || 1;
     counts.slice(0, 8).forEach(function (c) {
       var li = el('li'), bar = el('span', 'dbar'), f = el('i'); f.style.width = (c[1] / top * 100) + '%'; bar.appendChild(f);
       li.appendChild(el('span', 'dn', c[0])); li.appendChild(bar); li.appendChild(el('b', '', fmt(c[1]))); dist.appendChild(li);
     });
     var rest = openRows().length;
     $('upsell').textContent = S.limited && rest ? say(rest > 25000 ? T.up_rest_big : T.up_rest, { n: fmt(rest) }) : failed ? say(T.up_failed, { n: fmt(failed) }) : T.up;
-    $('ownh').textContent = S.sample ? T.own_h : T.more_h; $('buy').hidden = !!key();
+    $('ownh').textContent = S.sample ? T.own_h : T.more_h; $('buy').hidden = !!key() && !S.limited;
   }
 
   // ---- classifying ---------------------------------------------------
   async function run() {
     if (S.busy) { S.stop = true; return; }
+    if (openRows().length && buyNext()) { document.querySelector('#buy form[action*="/' + (openRows().length > 25000 ? 'solo' : 'pack') + '"]').requestSubmit(); return; }
     var labels = readLabels();
     message('');
     if (labels.length < 2) return message(T.err_labels, 'bad');
     if (labels.length > 50) return message(T.err_many, 'bad');
+    if (labels.reduce(function (n, l) { return n + l.name.length + l.description.length; }, 0) > 3000) return message(T.err_label_text, 'bad');
     if (!S.rows.length) return message(T.err_empty, 'bad');
     var same = JSON.stringify(labels) === JSON.stringify(S.labels);
     if (!same || !openRows().length) S.rows.forEach(function (r) { delete r.label; delete r.conf; delete r.ok; });
@@ -218,7 +222,7 @@
     S.busy = false; prog.hidden = true; $('live').textContent = '';
     if (fail) {
       var c = fail.code, known = { invalid_key: T.err_key, key_ended: T.err_ended, unavailable: T.err_busy, busy: T.err_busy, network: T.err_net };
-      if (c === 'free_limit' || c === 'allowance_used') { S.limited = true; message(key() ? T.err_allow : T.err_free, 'warn'); }
+      if (c === 'free_limit' || c === 'allowance_used') { S.limited = true; var m = key() ? T.err_allow : T.err_free; message(S.rows.some(function (r) { return r.label; }) ? m : m.split('. ')[0] + '.', 'warn'); }
       else message(known[c] || (C.lang === 'en' && fail.text) || T.err_generic, 'bad');
     }
     if (finished) track('done');

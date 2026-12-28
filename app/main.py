@@ -208,7 +208,7 @@ def check(body):
             l = {"name": l} if isinstance(l, str) else l
             if not isinstance(l, dict) or not isinstance(l.get("name"), str) or not l["name"].strip() or not isinstance(l.get("description") or "", str):
                 raise Bad("Each category needs a name.")
-            labels.append({"name": l["name"].strip()[:120], "description": (l.get("description") or "").strip()})
+            labels.append({"name": l["name"].strip(), "description": (l.get("description") or "").strip()})
         if len({l["name"] for l in labels}) != len(labels):
             raise Bad("Two categories have the same name.")
         if not 2 <= len(labels) <= MAX_LABELS:

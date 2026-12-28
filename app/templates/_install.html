@@ -5,13 +5,13 @@
 <li>Den vorhandenen Code löschen, das Skript unten einfügen und speichern.</li>
 <li>Die Tabelle neu laden. Es erscheint das Menü <b>DM Classifier</b>.</li>
 <li>Dort <b>Set licence key…</b> wählen und einen Schlüssel eintragen.</li>
-<li>Beim ersten Mal fragt Google nach der Erlaubnis und zeigt „Google hat diese App nicht überprüft“. Das ist bei jedem selbst eingefügten Skript so; als Entwickler stehen dort Sie selbst. Wählen Sie <b>Erweitert → Weiter zu …</b> und setzen Sie beide Häkchen: Zugriff auf diese eine Tabelle und Verbindung zu unserem Dienst.</li>
+<li>Beim ersten Mal fragt Google nach der Erlaubnis. Weil sich das Skript mit unserem Dienst verbindet, kann dabei „Google hat diese App nicht überprüft“ erscheinen. Als Entwickler stehen dort Sie selbst, denn Sie haben das Skript eingefügt. Wählen Sie <b>Erweitert → Weiter zu …</b> und setzen Sie beide Häkchen: Zugriff auf diese eine Tabelle und Verbindung zu unserem Dienst.</li>
 {% else %}
 <li>Open your spreadsheet and choose <b>Extensions → Apps Script</b>.</li>
 <li>Delete the code you see there, paste the script below and save.</li>
 <li>Reload the spreadsheet. A new menu called <b>DM Classifier</b> appears.</li>
 <li>Choose <b>Set licence key…</b> there and enter a key.</li>
-<li>The first time, Google asks for permission and says "Google hasn't verified this app". It does so for every script you paste yourself, and the developer it names is you. Choose <b>Advanced → Go to …</b> and tick both boxes: access to this one spreadsheet, and the connection to our service.</li>
+<li>The first time, Google asks for permission. Because the script connects to our service, it may say "Google hasn't verified this app". The developer it names is you, since you pasted the script. Choose <b>Advanced → Go to …</b> and tick both boxes: access to this one spreadsheet, and the connection to our service.</li>
 {% endif %}</ol>
 <p><button type="button" class="btn" data-copy="code">{{ 'Skript kopieren' if de else 'Copy the script' }}</button> <button type="button" class="btn ghost" id="trial">{{ 'Kostenlosen Testschlüssel holen' if de else 'Get a free test key' }}</button></p>
 <div id="trialout" hidden><p style="margin-bottom:6px">{{ 'Ihr Testschlüssel für 200 Zeilen, 30 Tage gültig:' if de else 'Your test key for 200 rows, valid for 30 days:' }}</p><div class="keybox" id="trialkey"></div></div>

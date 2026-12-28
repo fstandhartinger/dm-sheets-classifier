@@ -102,3 +102,8 @@ def test_funnel(c):
 def test_body_needs_a_length(c):
     r = c.post("/api/classify", content=(x for x in [b'{"rows":["a"]', b',"labels":["A","B"]}']))
     assert r.status_code == 411
+
+
+def test_long_category_names_come_back_unchanged(c):
+    n = "Beschwerde über " + "sehr " * 24 + "späte Lieferung"
+    assert len(n) > 120 and c.post("/api/classify", json={"rows": ["a"], "labels": [n, "B"]}).json()["results"][0]["label"] == n

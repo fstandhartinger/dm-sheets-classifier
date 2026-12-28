@@ -29,6 +29,9 @@ Your data
 • Texts are processed in the EU and not stored on our servers
 • The add-on can only open the spreadsheet you use it in
 
+Getting started
+In each spreadsheet, first open Extensions > DM Classifier > Set licence key. After that the formulas work there.
+
 Prices
 200 rows are free with a test key, no payment details needed. After that: 25,000 rows for €5 once, 100,000 rows a month for €9, or 300,000 rows a month for €19, plus VAT.
 Get a key: https://sheets.decisionmodels.io/classify-text-google-sheets

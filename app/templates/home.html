@@ -17,7 +17,7 @@
 
 <section><div class="wrap two">
 <div><h2>{{ 'Auch als Formel in Google Sheets' if de else 'Also a formula in Google Sheets' }}</h2>
-<p class="lead">{{ 'Eine Formel für die ganze Spalte. Gleiche Texte kommen aus dem Zwischenspeicher, und unsichere Zeilen landen in einem eigenen Tab zum Prüfen.' if de else 'One formula for the whole column. Repeated texts come from a cache, and unsure rows go to their own review tab.' }}</p>
+<p class="lead">{{ 'DM Classifier: AI Text Classification heißt unser Skript für Google Sheets. Eine Formel reicht für die ganze Spalte. Gleiche Texte kommen aus dem Zwischenspeicher, und unsichere Zeilen landen in einem eigenen Tab zum Prüfen.' if de else 'Our script for Google Sheets is called DM Classifier: AI Text Classification. One formula covers the whole column. Repeated texts come from a cache, and unsure rows go to their own review tab.' }}</p>
 <p><a class="btn" href="{{ pre }}/classify-text-google-sheets">{{ 'In Google Sheets einrichten' if de else 'Set it up in Google Sheets' }}</a></p></div>
 <div>{% set s = ';' if de else ',' %}<pre><code>{% if de %}=DM_CLASSIFY(A2:A100; "Fehler, Wunsch, Lob"; WAHR)
 =DM_YESPROB(A2:A100; "Ist der Kunde verärgert?")

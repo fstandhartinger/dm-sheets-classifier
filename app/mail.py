@@ -31,6 +31,6 @@ def send(to, subject, body):
 def key_mail(key, base, lang):
     if lang == "de":
         return ("Ihr Lizenzschlüssel für Sheet Classifier",
-                f"Ihr Lizenzschlüssel:\n\n{key}\n\nIm Browser: {base}/de/key öffnen und den Schlüssel eintragen.\nIn Google Sheets: Menü DM Classifier > Lizenzschlüssel eintragen.\nAnleitung: {base}/de/classify-text-google-sheets\n\nVerbrauch, Rechnungen und Kündigung: {base}/de/key\n\nFragen? Einfach auf diese E-Mail antworten.\n")
+                f"Ihr Lizenzschlüssel:\n\n{key}\n\nIm Browser: {base}/de/key öffnen und den Schlüssel eintragen.\nIn Google Sheets: Menü DM Classifier > Set licence key.\nAnleitung: {base}/de/classify-text-google-sheets\n\nVerbrauch, Rechnungen und Kündigung: {base}/de/key\n\nFragen? Einfach auf diese E-Mail antworten.\n")
     return ("Your Sheet Classifier licence key",
             f"Your licence key:\n\n{key}\n\nIn the browser: open {base}/key and enter the key.\nIn Google Sheets: menu DM Classifier > Set licence key.\nGuide: {base}/classify-text-google-sheets\n\nUsage, invoices and cancellation: {base}/key\n\nQuestions? Just reply to this email.\n")

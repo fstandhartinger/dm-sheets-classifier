@@ -113,7 +113,7 @@ function dmBuildReview() {
   if (sheet.getName() === 'DM Review' || !sel || sel.getNumColumns() !== 1) { ui.alert('Select the text column you classified. Label and confidence must be in the two columns to its right.'); return; }
   var n = Math.min(sel.getLastRow(), sheet.getLastRow()) - sel.getRow() + 1;
   if (n < 1) { ui.alert('The selected cells are empty.'); return; }
-  if (!dmFixValues_(ui, sheet, sel.getColumn() + 1, sel.getRow() + n - 1)) return;
+  if (!dmFixValues_(ui, sheet, sel.getColumn() + 1, sel.getRow(), sel.getRow() + n - 1)) return;
   var rows = sheet.getRange(sel.getRow(), sel.getColumn(), n, 3).getValues(), out = [];
   var notes = sheet.getRange(sel.getRow(), sel.getColumn() + 1, n, 1).getNotes();
   rows.forEach(function (r, i) { if (typeof r[2] === 'number' && r[2] < 0.8 && notes[i][0] !== 'Reviewed: ' + r[1]) out.push([sel.getRow() + i, r[0], r[1], r[2], r[1]]); });
@@ -133,20 +133,29 @@ function dmBuildReview() {
   ui.alert(out.length + ' of ' + n + ' rows need a look. Correct the column "Final label", then choose "Write reviewed labels back".');
 }
 
-/** Corrections cannot be written into the output of a formula. Turns that output into plain values, after asking. */
-function dmFixValues_(ui, sheet, col, last) {
-  var end = sheet.getLastRow(), all = sheet.getRange(1, col, end, 2), f = all.getFormulas(), v = all.getValues(), at = -1, stop = 0;
-  for (; stop < end; stop++) { // the formula may fill more rows than were selected: take all of them
-    var own = /DM_CLASSIFY/i.test(f[stop][0]);
-    if (own && at < 0) at = stop;
-    if (at >= 0 && f[stop][0] && !own) break;
+/** Corrections cannot be written into the output of a formula. Turns the outputs that touch the selected rows into plain values, after asking. */
+function dmFixValues_(ui, sheet, col, first, last) {
+  var end = sheet.getLastRow(), all = sheet.getRange(1, col, end, 2), f = all.getFormulas(), v = all.getValues(), blocks = [];
+  for (var i = 0; i < end; i++) {
+    if (!/DM_CLASSIFY/i.test(f[i][0])) continue;
+    // the output is as long as the range in the formula, or runs to the next formula if the range has no fixed end
+    var ref = /DM_CLASSIFY\s*\(\s*(?:(?:'[^']*'|[^\s'"(),;!]+)!)?\$?[A-Z]+\$?(\d+)(?::\$?[A-Z]+\$?(\d+))?\s*[,;]/i.exec(f[i][0]);
+    var stop = ref ? Math.min(end, i + 1 + (ref[2] ? Math.abs(ref[2] - ref[1]) : 0)) : end, j = i + 1;
+    while (j < stop && !f[j][0]) j++;
+    if (i < last && j >= first) { // rows i+1 to j
+      var prev = blocks[blocks.length - 1];
+      if (prev && prev[1] === i) prev[1] = j; else blocks.push([i, j]);
+    }
+    i = j - 1;
   }
-  if (at < 0 || at >= last) return true;
+  if (!blocks.length) return true;
   if (ui.alert('The labels come from a formula. Turn them into fixed values, so that your corrections can be saved?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return false;
-  sheet.getRange(at + 1, col, stop - at, 2).setValues(v.slice(at, stop).map(function (r, i) {
-    var other = f[at + i][1]; // keep a formula of your own in the second column
-    return [r[0], other && !/DM_CLASSIFY/i.test(other) ? other : r[1]];
-  }));
+  blocks.forEach(function (b) {
+    sheet.getRange(b[0] + 1, col, b[1] - b[0], 2).setValues(v.slice(b[0], b[1]).map(function (r, k) {
+      var other = f[b[0] + k][1]; // keep a formula of your own in the second column
+      return [r[0], other && !/DM_CLASSIFY/i.test(other) ? other : r[1]];
+    }));
+  });
   return true;
 }
 

@@ -131,7 +131,7 @@
   function button() {
     var n = openRows().length, go = $('go');
     if (S.busy) { go.textContent = T.stop; go.classList.add('ghost'); return; }
-    go.classList.remove('ghost');
+    go.classList.toggle('ghost', S.limited && !key() && !S.sample); // the free rows are used up: the pack is the way on
     var cap = !key() && !S.sample ? Math.min(n, C.free) : n;
     go.disabled = false;
     go.textContent = n ? say(S.rows.length - n > 0 && n < S.rows.length ? T.go_rest : T.go, { n: fmt(cap) }) : T.again;

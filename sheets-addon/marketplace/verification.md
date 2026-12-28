@@ -6,4 +6,4 @@ Why it is needed: The add-on's only function is to classify the text cells that 
 
 Data use: texts are processed in memory in the EU to return the answer and are not stored, not used for training, not shared for advertising. Repeated answers are cached in the user's own document cache for up to six hours. Access to the spreadsheet itself uses the non-sensitive scope spreadsheets.currentonly.
 
-Demo video (unlisted): https://youtu.be/7AJBGJqfHiY
+Demo video (unlisted): https://youtu.be/gzBQ1hCybtQ

@@ -17,8 +17,8 @@
 
 <section><div class="wrap two">
 <div><h2>{{ 'Auch als Formel in Google Sheets' if de else 'Also a formula in Google Sheets' }}</h2>
-<p class="lead">{{ 'DM Classifier: AI Text Classification heißt unser Skript für Google Sheets. Eine Formel reicht für die ganze Spalte. Gleiche Texte kommen aus dem Zwischenspeicher, und unsichere Zeilen landen in einem eigenen Tab zum Prüfen.' if de else 'Our script for Google Sheets is called DM Classifier: AI Text Classification. One formula covers the whole column. Repeated texts come from a cache, and unsure rows go to their own review tab.' }}</p>
-<p><a class="btn" href="{{ pre }}/classify-text-google-sheets">{{ 'In Google Sheets einrichten' if de else 'Set it up in Google Sheets' }}</a></p></div>
+<p class="lead">{{ 'Installieren Sie unser geprüftes Google-Workspace-Marketplace-Add-on DM Classifier: AI Text Classification. Eine Formel reicht für die ganze Spalte. Gleiche Texte kommen aus dem Zwischenspeicher, und unsichere Zeilen landen in einem eigenen Tab zum Prüfen.' if de else 'Install our verified Google Workspace Marketplace add-on, DM Classifier: AI Text Classification. One formula covers the whole column. Repeated texts come from a cache, and unsure rows go to their own review tab.' }}</p>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://workspace.google.com/marketplace/app/dm_classifier_ai_text_classification/839405172961" target="_blank" rel="noopener">{{ 'Im Marketplace installieren' if de else 'Install from Marketplace' }}</a> <a class="btn ghost" href="{{ pre }}/classify-text-google-sheets">{{ 'Einrichtung & Formeln' if de else 'Setup & formulas' }}</a></p></div>
 <div>{% set s = ';' if de else ',' %}<pre><code>{% if de %}=DM_CLASSIFY(A2:A100; "Fehler, Wunsch, Lob"; WAHR)
 =DM_YESPROB(A2:A100; "Ist der Kunde verärgert?")
 =DM_SCORE(A2:A100; "Wie dringend ist das?"){% else %}=DM_CLASSIFY(A2:A100, "Bug, Request, Praise", TRUE)

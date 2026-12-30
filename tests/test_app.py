@@ -34,6 +34,9 @@ def test_pages_complete(c):
             if not href.startswith(("/static", "/addon")): assert href in PAGES, (path, href)
     assert c.get("/nope").status_code == 404 and c.get("/de/nope").status_code == 404
     assert c.get("/sitemap.xml").text.count("<loc>") == sum(not p.get("noindex") for p in PAGES.values())
+    mp = "https://workspace.google.com/marketplace/app/dm_classifier_ai_text_classification/839405172961"
+    for sp in ("/", "/de", "/classify-text-google-sheets", "/de/classify-text-google-sheets"):
+        assert mp in c.get(sp).text, sp
 
 def test_free_limit_and_samples(c):
     body = dict(L, rows=[f"text {i}" for i in range(150)])

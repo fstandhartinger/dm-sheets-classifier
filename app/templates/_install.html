@@ -1,19 +1,32 @@
 {% set de = lang == 'de' %}
-<h2 id="setup">{{ 'Google-Sheets-Skript einrichten' if de else 'Set up the Google Sheets script' }}</h2>
+{% set mp_url = 'https://workspace.google.com/marketplace/app/dm_classifier_ai_text_classification/839405172961' %}
+<h2 id="setup">{{ 'In Google Sheets einrichten' if de else 'Set up in Google Sheets' }}</h2>
 <ol>{% if de %}
+<li>Installieren Sie das geprüfte Add-on <a href="{{ mp_url }}" target="_blank" rel="noopener"><b>DM Classifier: AI Text Classification</b> im Google Workspace Marketplace</a>.</li>
+<li>Öffnen Sie Ihre Tabelle und wählen Sie <b>Erweiterungen → DM Classifier → Set licence key…</b> (Google aktiviert eigene Formeln in einer Tabelle, sobald das Menü einmal geöffnet wurde).</li>
+<li>Tragen Sie einen kostenlosen Testschlüssel oder Ihren Lizenzschlüssel ein. Danach funktionieren die Formeln und das Menü sofort.</li>
+{% else %}
+<li>Install the verified add-on <a href="{{ mp_url }}" target="_blank" rel="noopener"><b>DM Classifier: AI Text Classification</b> from the Google Workspace Marketplace</a>.</li>
+<li>Open your spreadsheet and choose <b>Extensions → DM Classifier → Set licence key…</b> (Google enables custom formulas in a spreadsheet once you open the menu).</li>
+<li>Enter a free test key or your licence key. Formulas and menu actions work right away.</li>
+{% endif %}</ol>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{{ mp_url }}" target="_blank" rel="noopener">{{ 'Im Google Workspace Marketplace installieren' if de else 'Install from Google Workspace Marketplace' }}</a> <button type="button" class="btn ghost" id="trial">{{ 'Kostenlosen Testschlüssel holen' if de else 'Get a free test key' }}</button></p>
+<div id="trialout" hidden><p style="margin-bottom:6px">{{ 'Ihr Testschlüssel für 200 Zeilen, 30 Tage gültig:' if de else 'Your test key for 200 rows, valid for 30 days:' }}</p><div class="keybox" id="trialkey"></div></div>
+<p class="fine">{% if de %}Mit dem Testschlüssel akzeptieren Sie als Unternehmen die <a href="/de/terms">Nutzungsbedingungen</a> und den <a href="/de/dpa">AVV</a>.{% else %}By creating a test key you accept the <a href="/terms">Terms</a> and the <a href="/dpa">DPA</a> as a business customer.{% endif %}</p>
+<details style="margin-top:20px"><summary>{{ 'Alternative: Apps Script manuell einfügen (ohne Marketplace)' if de else 'Alternative: paste the Apps Script manually (without Marketplace)' }}</summary>
+<ol style="margin-top:12px">{% if de %}
 <li>Tabelle öffnen und <b>Erweiterungen → Apps Script</b> wählen.</li>
 <li>Den vorhandenen Code löschen, das Skript unten einfügen und speichern.</li>
 <li>Die Tabelle neu laden. Es erscheint das Menü <b>DM Classifier</b>.</li>
 <li>Dort <b>Set licence key…</b> wählen und einen Schlüssel eintragen.</li>
-<li>Beim ersten Mal fragt Google nach der Erlaubnis. Weil sich das Skript mit unserem Dienst verbindet, kann dabei „Google hat diese App nicht überprüft“ erscheinen. Als Entwickler stehen dort Sie selbst, denn Sie haben das Skript eingefügt. Wählen Sie <b>Erweitert → Weiter zu …</b> und setzen Sie beide Häkchen: Zugriff auf diese eine Tabelle und Verbindung zu unserem Dienst.</li>
+<li>Nur bei selbst eingefügtem Skript: Google fragt nach der Erlaubnis und kann „Google hat diese App nicht überprüft“ anzeigen. Als Entwickler stehen dort Sie selbst, denn Sie haben das Skript eingefügt. Wählen Sie <b>Erweitert → Weiter zu …</b> und setzen Sie beide Häkchen (Zugriff auf diese eine Tabelle und Verbindung zu unserem Dienst). Beim Marketplace-Add-on oben erscheint diese Warnung nicht.</li>
 {% else %}
 <li>Open your spreadsheet and choose <b>Extensions → Apps Script</b>.</li>
 <li>Delete the code you see there, paste the script below and save.</li>
 <li>Reload the spreadsheet. A new menu called <b>DM Classifier</b> appears.</li>
 <li>Choose <b>Set licence key…</b> there and enter a key.</li>
-<li>The first time, Google asks for permission. Because the script connects to our service, it may say "Google hasn't verified this app". The developer it names is you, since you pasted the script. Choose <b>Advanced → Go to …</b> and tick both boxes: access to this one spreadsheet, and the connection to our service.</li>
+<li>Manual script only: Google asks for permission and may say "Google hasn't verified this app". The developer it names is you, since you pasted the script. Choose <b>Advanced → Go to …</b> and tick both boxes (access to this one spreadsheet and connection to our service). The Marketplace add-on above has passed Google's verification and does not show this warning.</li>
 {% endif %}</ol>
-<p><button type="button" class="btn" data-copy="code">{{ 'Skript kopieren' if de else 'Copy the script' }}</button> <button type="button" class="btn ghost" id="trial">{{ 'Kostenlosen Testschlüssel holen' if de else 'Get a free test key' }}</button></p>
-<div id="trialout" hidden><p style="margin-bottom:6px">{{ 'Ihr Testschlüssel für 200 Zeilen, 30 Tage gültig:' if de else 'Your test key for 200 rows, valid for 30 days:' }}</p><div class="keybox" id="trialkey"></div></div>
-<p class="fine">{% if de %}Mit dem Testschlüssel akzeptieren Sie als Unternehmen die <a href="/de/terms">Nutzungsbedingungen</a> und den <a href="/de/dpa">AVV</a>.{% else %}By creating a test key you accept the <a href="/terms">Terms</a> and the <a href="/dpa">DPA</a> as a business customer.{% endif %}</p>
-<pre class="code" tabindex="0" style="margin-top:14px"><code id="code">{{ addon }}</code></pre>
+<p style="margin-top:12px"><button type="button" class="btn ghost small" data-copy="code">{{ 'Skript kopieren' if de else 'Copy the script' }}</button></p>
+<pre class="code" tabindex="0" style="margin-top:12px"><code id="code">{{ addon }}</code></pre>
+</details>

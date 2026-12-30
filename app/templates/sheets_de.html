@@ -3,7 +3,7 @@
 <h1>Texte in Google Sheets mit einer Formel klassifizieren</h1>
 <p class="lead">Die Formel bekommt eine Spalte und Ihre Kategorien. Sie trägt für jede Zeile die passende Kategorie ein und auf Wunsch, wie sicher sie ist.</p>
 <pre><code>=DM_CLASSIFY(A2:A100; "Fehler, Rechnung, Lob"; WAHR)</code></pre>
-<p><a class="btn" href="#setup">Einrichten</a></p></div>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://workspace.google.com/marketplace/app/dm_classifier_ai_text_classification/839405172961" target="_blank" rel="noopener">Im Google Workspace Marketplace installieren</a> <a class="btn ghost" href="#setup">Testschlüssel holen</a></p></div>
 <img class="shot" src="/static/sheets-formula.webp" width="1480" height="556" alt="Google Sheets mit der Formel DM_CLASSIFY: zehn Feedback-Texte, jeweils mit Kategorie und Konfidenz">
 <p class="fine">Echtes Ergebnis in Google Sheets, hier mit englischen Texten. Zeile 4 passt zu zwei Kategorien, deshalb nur 52 % Konfidenz: Diese Zeile sollten Sie prüfen.</p>
 <div class="prose">
@@ -21,8 +21,8 @@
 <li>Fehler korrigieren und <b>Write reviewed labels back</b> wählen.</li></ol>
 <h2>Große Tabellen</h2>
 <p>Google bricht eine Formel nach 30 Sekunden ab. Ab einigen Hundert Zeilen nehmen Sie besser <b>Classify selected column…</b>. Das arbeitet in Blöcken und zeigt den Fortschritt. Endet der Lauf an Googles Sechs-Minuten-Grenze, markieren Sie die restlichen Zeilen und starten erneut.</p>
-<p>Lieber ohne Skript? Tabelle als CSV herunterladen und den <a href="/de/csv-excel-klassifizieren">kostenlosen CSV-Klassifizierer</a> nutzen. Mehr Zeilen gibt es unter <a href="/de/pricing">Preise</a>.</p>
+<p>Lieber ohne Add-on? Tabelle als CSV herunterladen und den <a href="/de/csv-excel-klassifizieren">kostenlosen CSV-Klassifizierer</a> nutzen. Mehr Zeilen gibt es unter <a href="/de/pricing">Preise</a>.</p>
 <h2>Fragen</h2>
-{% set faq = [["Welche Daten verlassen meine Tabelle?", "Nur die Zellen, die Sie einer Formel übergeben oder im Menü markieren, und Ihre Kategorien. Sie werden in der EU verarbeitet und auf unseren Servern nicht gespeichert. Letzte Antworten liegen bis zu sechs Stunden im Zwischenspeicher Ihres eigenen Google-Kontos."],["Wer kann meinen Lizenzschlüssel nutzen?", "Der Schlüssel wird in der Tabelle gespeichert. Alle, die die Tabelle bearbeiten dürfen, können ihn verwenden."],["Warum warnt Google beim Freigeben des Skripts?", "Das Skript verbindet sich mit unserem Dienst, und ein selbst eingefügtes Skript hat Googles Prüfung nicht durchlaufen. Den vollständigen Code können Sie vorher auf dieser Seite lesen."],["Komma oder Semikolon?", "In Tabellen mit deutscher Ländereinstellung trennt das Semikolon die Argumente. Die Kategorien im Text trennen Sie immer mit Kommas."]] %}
+{% set faq = [["Welche Daten verlassen meine Tabelle?", "Nur die Zellen, die Sie einer Formel übergeben oder im Menü markieren, und Ihre Kategorien. Sie werden in der EU verarbeitet und auf unseren Servern nicht gespeichert. Letzte Antworten liegen bis zu sechs Stunden im Zwischenspeicher Ihres eigenen Google-Kontos."],["Wer kann meinen Lizenzschlüssel nutzen?", "Der Schlüssel wird in der Tabelle gespeichert. Alle, die die Tabelle bearbeiten dürfen, können ihn verwenden."],["Zeigt Google eine Warnung vor einer nicht überprüften App?", "Beim Add-on aus dem Google Workspace Marketplace nicht: Es hat Googles Prüfung durchlaufen. Die Warnung erscheint nur, wenn Sie stattdessen das Apps Script manuell einfügen. In dem Fall können Sie den vollständigen Code vorher auf dieser Seite lesen."],["Komma oder Semikolon?", "In Tabellen mit deutscher Ländereinstellung trennt das Semikolon die Argumente. Die Kategorien im Text trennen Sie immer mit Kommas."]] %}
 {% include "_faq.html" %}
 </div></div></section>{% endblock %}

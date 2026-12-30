@@ -1,6 +1,7 @@
 # Google Workspace Marketplace listing
 
 - Application name: DM Classifier: AI Text Classification
+- Marketplace URL: https://workspace.google.com/marketplace/app/dm_classifier_ai_text_classification/839405172961
 - Developer: Decision Models (productivity-boost.com Betriebs UG (haftungsbeschränkt) & Co. KG), https://decisionmodels.io
 - Category: Office applications / Productivity. Language: English
 - Pricing: Free of charge with paid features
@@ -8,7 +9,7 @@
 - Permissions: `spreadsheets.currentonly` (only the spreadsheet you use it in), `script.external_request` (send the chosen cells to our classifier)
 
 ## Short description
-Sort text in Google Sheets into your own categories. Every row gets one label and a confidence score, and unsure rows go to a review tab.
+Text classifier for Google Sheets™. Put each row into one of your categories with a confidence score; unsure rows go to a review tab. Google Sheets™ is a trademark of Google LLC.
 
 ## Detailed description
 Sort feedback, tickets, survey answers or leads into the categories you name.
@@ -35,3 +36,5 @@ In each spreadsheet, first open Extensions > DM Classifier > Set licence key. Af
 Prices
 200 rows are free with a test key, no payment details needed. After that: 25,000 rows for €5 once, 100,000 rows a month for €9, or 300,000 rows a month for €19, plus VAT.
 Get a key: https://sheets.decisionmodels.io/classify-text-google-sheets
+
+Google Sheets™ is a trademark of Google LLC.

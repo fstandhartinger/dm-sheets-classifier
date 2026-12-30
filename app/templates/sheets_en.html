@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block head %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"SoftwareApplication","name":"DM Classifier for Google Sheets","applicationCategory":"BusinessApplication","operatingSystem":"Google Sheets","url":canonical,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"200 rows free"}}|tojson }}</script>{% endblock %}
+{% block head %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"SoftwareApplication","name":"DM Classifier: AI Text Classification","applicationCategory":"BusinessApplication","operatingSystem":"Google Sheets","url":canonical,"installUrl":"https://workspace.google.com/marketplace/app/dm_classifier_ai_text_classification/839405172961","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"200 rows free"}}|tojson }}</script>{% endblock %}
 {% block main %}<section style="padding-top:44px"><div class="wrap"><div class="prose">
 <h1>Classify text in Google Sheets with one formula</h1>
 <p class="lead">Give the formula a column and your categories. It fills in the best category for every row and, if you want, how sure it is.</p>
 <pre><code>=DM_CLASSIFY(A2:A100, "Bug, Billing, Praise", TRUE)</code></pre>
-<p><a class="btn" href="#setup">Set it up</a></p></div>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://workspace.google.com/marketplace/app/dm_classifier_ai_text_classification/839405172961" target="_blank" rel="noopener">Install from Google Workspace Marketplace</a> <a class="btn ghost" href="#setup">Get a free test key</a></p></div>
 <img class="shot" src="/static/sheets-formula.webp" width="1480" height="556" alt="Google Sheets with the DM_CLASSIFY formula: ten feedback texts, each with a category and a confidence value">
 <p class="fine">Real output in Google Sheets. Row 4 fits two categories, so its confidence is only 52%: that is the row to check.</p>
 <div class="prose">
@@ -22,8 +22,8 @@
 <li>Correct what is wrong and choose <b>Write reviewed labels back</b>.</li></ol>
 <h2>Large sheets</h2>
 <p>Google stops a formula after 30 seconds. For more than a few hundred rows, use <b>Classify selected column…</b> instead. It works in batches and shows progress. If Google's six-minute limit ends the run, select the remaining rows and start again.</p>
-<p>Prefer not to add a script? Download the sheet as CSV and use the <a href="/free-csv-text-classifier">free CSV text classifier</a>. After that, see <a href="/pricing">pricing</a> for more rows.</p>
+<p>Prefer not to install an add-on? Download the sheet as CSV and use the <a href="/free-csv-text-classifier">free CSV text classifier</a>. After that, see <a href="/pricing">pricing</a> for more rows.</p>
 <h2>Questions</h2>
-{% set faq = [["Is there a built-in Google Sheets formula to classify text?", "Google offers an =AI() function on some Workspace plans, which answers a prompt with generated text. DM_CLASSIFY returns one of your categories and a confidence value."],["What data leaves my spreadsheet?", "Only the cells you pass to a formula or select in the menu, plus your categories. They are processed in the EU and not stored on our servers. Recent answers may be cached in your own Google account for up to six hours."],["Who can use my licence key?", "The key is saved in the spreadsheet. Everyone who can edit the spreadsheet can use it."],["Why does Google show a warning when I authorise the script?", "The script connects to our service, and a script you pasted yourself has not been through Google's review. You can read the full code on this page before you allow it."]] %}
+{% set faq = [["Is there a built-in Google Sheets formula to classify text?", "Google offers an =AI() function on some Workspace plans, which answers a prompt with generated text. DM_CLASSIFY returns one of your categories and a confidence value."],["What data leaves my spreadsheet?", "Only the cells you pass to a formula or select in the menu, plus your categories. They are processed in the EU and not stored on our servers. Recent answers may be cached in your own Google account for up to six hours."],["Who can use my licence key?", "The key is saved in the spreadsheet. Everyone who can edit the spreadsheet can use it."],["Does Google show an unverified app warning?", "Not with the Google Workspace Marketplace add-on, which has passed Google's verification. Google only shows that warning if you choose the manual option and paste the Apps Script yourself; in that case you can inspect the full code on this page before allowing it."]] %}
 {% include "_faq.html" %}
 </div></div></section>{% endblock %}
